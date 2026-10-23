@@ -14,6 +14,8 @@ moo
 
 ## Pages
 
+- [Install](Install): prebuilt binary, building from source, updating
+- [Documentation](Documentation): the full docs, mirrored from the repo
 - [Agent handoff](Agent-handoff): forward one agent's output to another
 - [Settings and keys](Settings-and-keys): navigating the Settings dialog
 - [What survives a restart](What-survives-a-restart): layout, history and agent sessions
