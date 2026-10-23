@@ -6,15 +6,17 @@
 
 moo needs a moo-compatible build of Ovis. Stock Ovis expects herdr's names. The moo build reads moo's `MOO_*` plugin environment, drives the `moo` CLI and `~/.config/moo/moo.sock`, and has the changes below.
 
-The moo-compatible build is a fork of Ovis (branch `moo`) and is not published yet, so for now it lives in a local checkout.
+The moo-compatible build is the `moo` branch of [allisonhere/ovis](https://github.com/allisonhere/ovis/tree/moo), a fork of devswha/ovis. Stock Ovis will not work with moo.
 
 ## Set it up
 
-From a checkout of the moo-compatible Ovis (a linked checkout is not built for you):
+A linked checkout is not built for you, so build it first:
 
 ```bash
+git clone -b moo https://github.com/allisonhere/ovis
+cd ovis
 bun install && bun run build
-moo plugin link /path/to/ovis
+moo plugin link "$PWD"
 moo plugin action invoke devswha.ovis.start
 ```
 
