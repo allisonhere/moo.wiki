@@ -18,6 +18,12 @@ moo agent wait builder --until idle --timeout 120000
 moo agent handoff builder reviewer --lines 80 --note "Review this change"
 ```
 
+## In the TUI
+
+Open the command palette (`prefix+space`) and choose **agent handoff**. It appears when at least two agents exist.
+
+Pick the source in the **from** column and the target in the **to** column. `↑` `↓` or `j` `k` move, `Tab` or `←` `→` switch columns, `Enter` sends, `Esc` closes, and clicking a row selects it. It sends the same read-then-prompt request as the CLI, so a blocked or busy target shows an error and the picker stays open to retry. It needs a server that is new enough to advertise those requests; an older one says "update and restart".
+
 ## How it works
 
 Handoff is two ordinary requests, `agent read` then `agent prompt`, so their usual checks apply. A blocked target returns `agent_blocked`. It copies what is on screen at that moment, not the agent's final answer, so a long reply that has scrolled away is cut off at `--lines`.

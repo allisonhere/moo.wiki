@@ -32,10 +32,26 @@ moo plugin action invoke devswha.ovis.stop            # stop it now
 
 `OVIS_AUTOSTART=0` in the plugin's `env` file does the same as `autostart-off`. A plain `start` always starts it. List what a plugin offers with `moo plugin list`, and read an action's output with `moo plugin log list`.
 
+## Network access
+
+**Settings → Phone & devices → Network access** in the app chooses who can open it:
+
+- **This PC only** (the default) listens on `127.0.0.1`.
+- **Local network** listens on every interface but answers only connections from this PC or a private address (`10/8`, `172.16/12`, `192.168/16`, link-local, IPv6 loopback and unique-local). Anything else, including a forwarded router port, a public interface or a Tailscale address used directly, gets a 403. The check uses the connection's own address, not headers.
+
+It switches immediately without a restart (open connections drop and reconnect), and it won't turn on until `OVIS_TOKEN` is set or a device is paired. The same switch is the plugin actions:
+
+```bash
+moo plugin action invoke devswha.ovis.network-lan
+moo plugin action invoke devswha.ovis.network-local
+```
+
+An explicit `HOST` overrides the setting. The filter is in the app, not the network, so keep a firewall in front of a PC that is reachable from the internet. Your Ovis needs a restart (`stop` then `start`) after updating to get this setting.
+
 ## Privacy and safety
 
 - **Usage counts are off.** Stock Ovis reports anonymous usage counts to its author's server by default; the moo build does not unless you set `OVIS_TELEMETRY=1`.
-- It binds to `127.0.0.1`. The app can send prompts to your agents, so set a token or pair devices before exposing it to a LAN, Tailscale or a proxy.
+- It binds to `127.0.0.1` by default. The app can send prompts to your agents, so set a token or pair devices before exposing it to a LAN, Tailscale or a proxy.
 
 ## Known issues
 
