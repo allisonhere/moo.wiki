@@ -82,9 +82,9 @@ Moo keeps upstream's session file format and socket protocol. It changes the app
 
 | | Upstream Herdr | Moo release | Moo debug |
 | --- | --- | --- | --- |
-| Binary | `herdr` | `moo` | `moo` |
-| Config | `~/.config/herdr` | `~/.config/moo` | `~/.config/moo-dev` |
-| State and logs | `~/.local/state/herdr` | `~/.local/state/moo` | `~/.local/state/moo-dev` |
+| Binary | `moo` | `moo` | `moo` |
+| Config | `~/.config/moo` | `~/.config/moo` | `~/.config/moo-dev` |
+| State and logs | `~/.local/state/moo` | `~/.local/state/moo` | `~/.local/state/moo-dev` |
 | Default sockets | under the config directory | under the config directory | under the config directory |
 
 The socket file names are `moo.sock` and `moo-client.sock` inside the fork's own config directory. Agents, plugins, and integrations that moo launches receive the `MOO_*` variables.
@@ -136,7 +136,7 @@ The [Ovis](https://github.com/devswha/ovis) browser and phone client runs as a m
 
 ### Remote machines
 
-Remote attach and saved SSH machines discover the fork's own `moo` binary on the remote host; they never discover or download upstream `herdr`.
+Remote attach and saved SSH machines discover the fork's own `moo` binary on the remote host; they never discover or download upstream `moo`.
 
 - For a same-platform POSIX remote, Moo installs the local fork binary when the remote copy is missing or older.
 - Set `MOO_REMOTE_BINARY` to an explicit fork binary or package to override the install source.
@@ -151,7 +151,7 @@ Moo reads `config.toml` from its own config directory. Print the full default co
 moo --default-config
 ```
 
-The [config reference](Docs-config-reference) lists every setting and keybinding. The rest of the upstream documentation applies, with `moo` in place of `herdr`:
+The [config reference](Docs-config-reference) lists every setting and keybinding. The rest of the upstream documentation applies, with `moo` in place of `moo`:
 
 - [Supported agents](Docs-agents)
 - [Keyboard](Docs-keyboard)
@@ -215,7 +215,7 @@ Install Zig 0.16.0 and put it on `PATH`, or point the build at it:
 ZIG=/path/to/zig cargo build --release --locked --bin moo
 ```
 
-### `refusing to use a Herdr socket inherited from another product`
+### `refusing to use a Moo socket inherited from another product`
 
 You launched Moo inside a managed pane belonging to another product, such as upstream Herdr. Start it from a normal terminal instead. If you intentionally want to bypass the inherited socket, clear the relevant variables:
 
@@ -225,9 +225,9 @@ env -u MOO_ENV -u MOO_PRODUCT_ID \
     moo
 ```
 
-### Nested Herdr is blocked
+### Nested moo is blocked
 
-Run outside the other Herdr session, or opt in explicitly in the fork config:
+Starting moo inside another moo session prints `nested moo is disabled by default`. Run outside the other session, or opt in explicitly in the fork config:
 
 ```toml
 [experimental]

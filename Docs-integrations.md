@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/integrations/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/integrations/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Integrations
 
@@ -15,47 +15,47 @@ Herdr detects the agents it supports automatically. Install an agent's integrati
 Open settings inside Herdr and use the integrations tab to install recommended integrations for agents found on your `PATH`, or run commands manually:
 
 ```bash
-herdr integration install pi
-herdr integration install omp
-herdr integration install claude
-herdr integration install codex
-herdr integration install copilot
-herdr integration install devin
-herdr integration install droid
-herdr integration install kimi
-herdr integration install opencode
-herdr integration install kilo
-herdr integration install hermes
-herdr integration install qodercli
-herdr integration install qwen
-herdr integration install letta
-herdr integration install cursor
-herdr integration install mastracode
-herdr integration install antigravity-cli
-herdr integration install grok
+moo integration install pi
+moo integration install omp
+moo integration install claude
+moo integration install codex
+moo integration install copilot
+moo integration install devin
+moo integration install droid
+moo integration install kimi
+moo integration install opencode
+moo integration install kilo
+moo integration install hermes
+moo integration install qodercli
+moo integration install qwen
+moo integration install letta
+moo integration install cursor
+moo integration install mastracode
+moo integration install antigravity-cli
+moo integration install grok
 ```
 
 ## Uninstall integrations
 
 ```bash
-herdr integration uninstall pi
-herdr integration uninstall omp
-herdr integration uninstall claude
-herdr integration uninstall codex
-herdr integration uninstall copilot
-herdr integration uninstall devin
-herdr integration uninstall droid
-herdr integration uninstall kimi
-herdr integration uninstall opencode
-herdr integration uninstall kilo
-herdr integration uninstall hermes
-herdr integration uninstall qodercli
-herdr integration uninstall qwen
-herdr integration uninstall letta
-herdr integration uninstall cursor
-herdr integration uninstall mastracode
-herdr integration uninstall antigravity-cli
-herdr integration uninstall grok
+moo integration uninstall pi
+moo integration uninstall omp
+moo integration uninstall claude
+moo integration uninstall codex
+moo integration uninstall copilot
+moo integration uninstall devin
+moo integration uninstall droid
+moo integration uninstall kimi
+moo integration uninstall opencode
+moo integration uninstall kilo
+moo integration uninstall hermes
+moo integration uninstall qodercli
+moo integration uninstall qwen
+moo integration uninstall letta
+moo integration uninstall cursor
+moo integration uninstall mastracode
+moo integration uninstall antigravity-cli
+moo integration uninstall grok
 ```
 
 Herdr saves integration configs atomically on Linux/macOS and for new files; existing Windows files keep their permissions through a backup-first, in-place update. If Windows reports a backup, close the agent and inspect the config before retrying: discard—not restore—an unfinished `.herdr-backup.pending` only after verifying the config, or restore completed `.herdr-backup` contents into the existing file if needed (if missing, establish its intended permissions first), then verify the config and remove the backup.
@@ -66,7 +66,7 @@ Every integration tells Herdr which session the agent is in, so Herdr can resume
 
 The Pi, OMP, Kimi Code CLI, OpenCode, Kilo Code CLI, and MastraCode integrations also report the agent's state. While they report, Herdr uses them instead of reading the screen. The others leave state to screen detection.
 
-Native session restore requires current Herdr integrations: Pi integration version `2`, OMP version `3`, Claude Code version `6`, Codex version `5`, GitHub Copilot CLI version `2`, Devin CLI version `2`, Droid version `2`, Kimi Code CLI version `3`, Qoder CLI version `2`, Qwen Code version `1`, Letta Code version `1`, Cursor Agent CLI version `1`, Grok CLI version `2`, OpenCode version `5`, Kilo Code CLI version `1`, Hermes Agent version `5`, MastraCode version `1`, or Antigravity CLI version `1`. Check installed versions with `herdr integration status`.
+Native session restore requires current Herdr integrations: Pi integration version `2`, OMP version `3`, Claude Code version `6`, Codex version `5`, GitHub Copilot CLI version `2`, Devin CLI version `2`, Droid version `2`, Kimi Code CLI version `3`, Qoder CLI version `2`, Qwen Code version `1`, Letta Code version `1`, Cursor Agent CLI version `1`, Grok CLI version `2`, OpenCode version `5`, Kilo Code CLI version `1`, Hermes Agent version `5`, MastraCode version `1`, or Antigravity CLI version `1`. Check installed versions with `moo integration status`.
 
 ## Integrate your own agent
 
@@ -77,7 +77,7 @@ If you build a coding agent, you can report its state and resume command to Herd
 Install the Pi integration:
 
 ```bash
-herdr integration install pi
+moo integration install pi
 ```
 
 Herdr writes the bundled extension to:
@@ -93,7 +93,7 @@ If `PI_CODING_AGENT_DIR` is set, Herdr writes to `$PI_CODING_AGENT_DIR/extension
 Install the OMP integration:
 
 ```bash
-herdr integration install omp
+moo integration install omp
 ```
 
 Herdr writes the bundled extension to:
@@ -111,7 +111,7 @@ The OMP integration reports `omp` as the agent label, lifecycle state, and nativ
 Install the Claude Code hook:
 
 ```bash
-herdr integration install claude
+moo integration install claude
 ```
 
 The hook reports Claude Code session identity to the local Herdr socket on session start. Claude Code state comes from Herdr's screen manifest detection.
@@ -125,7 +125,7 @@ Herdr uses `~/.claude` by default, or `CLAUDE_CONFIG_DIR` when set. The Claude c
 Install the Codex hook:
 
 ```bash
-herdr integration install codex
+moo integration install codex
 ```
 
 The Codex hook reports session identity through the same local socket API used by other integrations. Codex state comes from Herdr's screen manifest detection.
@@ -137,7 +137,7 @@ Herdr uses `~/.codex` by default, or `CODEX_HOME` when set. The Codex config dir
 Install the GitHub Copilot CLI hook:
 
 ```bash
-herdr integration install copilot
+moo integration install copilot
 ```
 
 The Copilot hook reports session identity through the same local socket API used by other integrations. Copilot state comes from Herdr's screen manifest detection.
@@ -151,7 +151,7 @@ After Copilot emits a session-bearing event, Herdr can use the reported session 
 Install the Devin CLI hook:
 
 ```bash
-herdr integration install devin
+moo integration install devin
 ```
 
 The hook reports native session identity from Devin session, prompt, tool-use, permission, and stop events. Devin state still comes from Herdr's screen manifest and OSC detection because Devin hooks do not emit a reliable state transition after every permission cancellation or user interrupt.
@@ -165,7 +165,7 @@ Herdr resumes stored Devin sessions with `devin --resume <id>`. Native screen ma
 Install the Kimi Code CLI hook:
 
 ```bash
-herdr integration install kimi
+moo integration install kimi
 ```
 
 The hook reports Kimi session identity and lifecycle state to Herdr for native restore and authoritative `idle`, `working`, and `blocked` status. It requires Kimi Code CLI `0.14.0` or newer.
@@ -179,7 +179,7 @@ Herdr resumes stored Kimi sessions with `kimi --session <id>`.
 Install the Droid hook:
 
 ```bash
-herdr integration install droid
+moo integration install droid
 ```
 
 The Droid hook reports session identity through the same local socket API used by other integrations. Lifecycle state still comes from Herdr's screen manifest detection because Droid hooks do not cover every lifecycle transition.
@@ -193,7 +193,7 @@ After Droid emits a session start event, Herdr can use the reported session id t
 Install the OpenCode plugin:
 
 ```bash
-herdr integration install opencode
+moo integration install opencode
 ```
 
 The integration supports OpenCode V1 `1.18.29` or later and OpenCode V2 (tested with beta `19242`). The OpenCode config directory must already exist. Herdr installs the server entrypoint at `~/.config/opencode/plugins/herdr-agent-state.js`, the shared TUI plugin at `herdr-tui-session.js`, and a V2 TUI entrypoint at `herdr-opencode/tui.js` in that config directory.
@@ -213,7 +213,7 @@ The plugin reports lifecycle state and session identity while OpenCode runs insi
 Install the Kilo Code CLI plugin:
 
 ```bash
-herdr integration install kilo
+moo integration install kilo
 ```
 
 Herdr writes the plugin to `~/.config/kilo/plugin/herdr-agent-state.js`. The Kilo config directory must already exist. Uninstall removes only that plugin file.
@@ -225,7 +225,7 @@ The plugin reports lifecycle state and session identity while Kilo runs inside a
 Install the Hermes Agent plugin:
 
 ```bash
-herdr integration install hermes
+moo integration install hermes
 ```
 
 Herdr writes `plugins/herdr-agent-state/` under the Hermes home directory and enables `herdr-agent-state` in its `config.yaml`. `HERMES_HOME` defaults to `~/.hermes` on Unix and `%LOCALAPPDATA%\hermes` on Windows. The Hermes config directory must already exist. Restart Hermes after installing so the plugin loads. Uninstall removes the plugin directory and removes `herdr-agent-state` from `plugins.enabled`.
@@ -237,7 +237,7 @@ The plugin reports the resumable session id while Hermes runs inside a Herdr pan
 Install the Qoder CLI hook:
 
 ```bash
-herdr integration install qodercli
+moo integration install qodercli
 ```
 
 The hook reports Qoder CLI session identity to Herdr for native restore. Lifecycle state still comes from Herdr's screen manifest detection because Qoder hooks do not cover every lifecycle transition.
@@ -253,7 +253,7 @@ Native screen manifest detection remains available when the hook is not installe
 Install the Qwen Code hook:
 
 ```bash
-herdr integration install qwen
+moo integration install qwen
 ```
 
 The `SessionStart` hook reports only Qwen Code's session identity for native restore. Lifecycle state remains under Herdr's screen manifest detection.
@@ -264,12 +264,12 @@ Herdr resumes stored Qwen Code sessions with `qwen --resume <id>`.
 
 ## Letta Code
 
-Letta Code integration installation is experimental and CLI-only. It is not listed in the Settings integration screen or the JSON integration API. `herdr integration status` reports it as `letta (experimental)`. Agent detection and `herdr agent start --kind letta` are supported independently of this installation restriction.
+Letta Code integration installation is experimental and CLI-only. It is not listed in the Settings integration screen or the JSON integration API. `moo integration status` reports it as `letta (experimental)`. Agent detection and `moo agent start --kind letta` are supported independently of this installation restriction.
 
 Install the Letta Code hook:
 
 ```bash
-herdr integration install letta
+moo integration install letta
 ```
 
 The quiet `SessionStart` hook reports the conversation ID for native restore. Letta Code state still comes from Herdr's screen manifest detection.
@@ -283,7 +283,7 @@ Herdr resumes named conversations with `letta --conversation <id>`. It records t
 Install the Cursor Agent CLI hook:
 
 ```bash
-herdr integration install cursor
+moo integration install cursor
 ```
 
 The hook reports session identity through Cursor's `sessionStart` hook while Cursor Agent CLI runs inside a Herdr pane. Cursor state comes from Herdr's screen manifest detection.
@@ -297,7 +297,7 @@ After Cursor emits a session start event, Herdr can use the reported session id 
 Install the MastraCode hook:
 
 ```bash
-herdr integration install mastracode
+moo integration install mastracode
 ```
 
 The hook reports MastraCode lifecycle state and thread identity to Herdr for authoritative `idle`, `working`, and `blocked` status and native restore. MastraCode has no screen manifest fallback; state comes from the hook while MastraCode runs inside a Herdr pane.
@@ -311,10 +311,10 @@ Herdr resumes stored MastraCode threads with `mastracode --thread <id>`.
 Install the Antigravity CLI hook:
 
 ```bash
-herdr integration install antigravity-cli
+moo integration install antigravity-cli
 ```
 
-Herdr uses `~/.gemini/config/` by default, or `ANTIGRAVITY_CLI_CONFIG_DIR` when set. This is the directory Antigravity CLI reads global customizations from, and it must already exist. Install writes `hooks/herdr-agent-state.sh` (or `herdr-agent-state.ps1` on Windows) and adds a Herdr-owned `herdr` block to `hooks.json`. Antigravity CLI keys `hooks.json` by hook name, so install rewrites only that block and leaves other named hooks untouched. Uninstall removes the `herdr` block and deletes the hook script.
+Herdr uses `~/.gemini/config/` by default, or `ANTIGRAVITY_CLI_CONFIG_DIR` when set. This is the directory Antigravity CLI reads global customizations from, and it must already exist. Install writes `hooks/herdr-agent-state.sh` (or `herdr-agent-state.ps1` on Windows) and adds a Herdr-owned `moo` block to `hooks.json`. Antigravity CLI keys `hooks.json` by hook name, so install rewrites only that block and leaves other named hooks untouched. Uninstall removes the `moo` block and deletes the hook script.
 
 This session-only integration reports the pane's current conversation, but not agent state. Herdr keeps deriving working, idle, and blocked from what Antigravity CLI draws on screen.
 
@@ -325,7 +325,7 @@ The hook runs on `PreInvocation`, so Herdr learns the conversation once the firs
 Install the Grok CLI hook:
 
 ```bash
-herdr integration install grok
+moo integration install grok
 ```
 
 The hook reports session identity through Grok's `SessionStart` hook while Grok CLI runs inside a Herdr pane. Grok state comes from Herdr's screen manifest detection.
@@ -339,7 +339,7 @@ After Grok emits a session start event, Herdr can use the reported session id to
 Integrations report lifecycle state as semantic state only. For example, report an agent as `working` without adding display fields to the lifecycle report.
 
 ```bash
-herdr pane report-agent w1:p1 \
+moo pane report-agent w1:p1 \
   --source custom:docs \
   --agent docs-bot \
   --state working
@@ -348,7 +348,7 @@ herdr pane report-agent w1:p1 \
 User hooks that run next to a Herdr-managed integration should use metadata instead of `report-agent`. Metadata changes presentation without taking over the integration's `idle`, `working`, `blocked`, or session restore authority. `--agent` and `--applies-to-source` guard only presentation fields (`--title`, `--display-agent`, and `--state-label`). Token patches always apply; their reporter owns clearing or TTL refresh. `--display-agent` changes the visible name.
 
 ```bash
-herdr pane report-metadata "$MOO_PANE_ID" \
+moo pane report-metadata "$MOO_PANE_ID" \
   --source user:claude-title \
   --agent claude \
   --title "Refactor auth middleware" \
@@ -365,13 +365,13 @@ Tokens and state labels are visual-only. Waits, notifications, and workspace rol
 List known agents:
 
 ```bash
-herdr agent list
+moo agent list
 ```
 
 Read a pane when you need to verify what Herdr can see:
 
 ```bash
-herdr pane read w1:p1 --source recent --lines 50
+moo pane read w1:p1 --source recent --lines 50
 ```
 
 If integration state looks wrong, first confirm the agent is running inside Herdr and that the relevant hook or plugin was installed for the same user account.

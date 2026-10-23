@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/cli-reference/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/cli-reference/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # CLI reference
 
@@ -17,53 +17,53 @@ API-backed commands use the same argument definitions for parsing, `--help`, and
 ## Launch and status
 
 ```bash
-herdr                         # launch or attach to the default session
-herdr --remote workbox        # attach through SSH, using local keybindings
-herdr --default-config        # print default config
-herdr update                  # download and install from the configured channel
-herdr completion zsh          # generate a zsh completion script
-herdr channel show            # print stable or preview
-herdr channel set preview     # opt into preview builds
-herdr channel set stable      # return a direct install to stable
-herdr --version               # print version
+moo                         # launch or attach to the default session
+moo --remote workbox        # attach through SSH, using local keybindings
+moo --default-config        # print default config
+moo update                  # download and install from the configured channel
+moo completion zsh          # generate a zsh completion script
+moo channel show            # print stable or preview
+moo channel set preview     # opt into preview builds
+moo channel set stable      # return a direct install to stable
+moo --version               # print version
 ```
 
 Optional launch and update settings:
 
 - Add `--session <name>` to use a named session instead of the default.
 - Add `--remote-keybindings server` to remote attach to use server keybindings instead of local ones.
-- Experimental live handoff requires explicit `--handoff` on `herdr --remote` or `herdr update`. It is not the normal setup or connection path; see [Updates](Docs-install#update).
+- Experimental live handoff requires explicit `--handoff` on `moo --remote` or `moo update`. It is not the normal setup or connection path; see [Updates](Docs-install#update).
 
 Status commands:
 
 ```bash
-herdr status
-herdr status server
-herdr status client
+moo status
+moo status server
+moo status client
 ```
 
 API schema commands:
 
 ```bash
-herdr api schema
-herdr api schema --json
-herdr api schema --output herdr-api.schema.json
+moo api schema
+moo api schema --json
+moo api schema --output herdr-api.schema.json
 ```
 
-`herdr api schema` prints a short summary of the socket protocol schema bundled
+`moo api schema` prints a short summary of the socket protocol schema bundled
 with the installed binary. Use `--json` for the full JSON Schema document, or
 `--output PATH` to write that document to a file.
 
 ## Saved SSH machines
 
 ```bash
-herdr machine list
-herdr machine add workbox
-herdr machine add workbox --label "Build machine"
-herdr machine rename <profile-id> --label "New name"
-herdr machine disable <profile-id>
-herdr machine enable <profile-id>
-herdr machine remove <profile-id>
+moo machine list
+moo machine add workbox
+moo machine add workbox --label "Build machine"
+moo machine rename <profile-id> --label "New name"
+moo machine disable <profile-id>
+moo machine enable <profile-id>
+moo machine remove <profile-id>
 ```
 
 In an interactive terminal, `machine add` discovers running sessions and lets you choose when several are running. No running sessions, or no Herdr installation, uses `default`; failed queries against an installed binary require an explicit choice. Add `--remote-session <name>` to skip discovery. Non-interactive commands use `default` unless that flag is supplied. `machine list` accepts optional `--json` for scripts. See [Connecting machines](Docs-connecting-machines) for the full setup and connection guide.
@@ -72,15 +72,15 @@ In an interactive terminal, `machine add` discovers running sessions and lets yo
 
 Changes apply automatically to open local Herdr clients, normally within a second. Added or enabled machines connect in the background; renaming does not reconnect. Removing or disabling disconnects only that machine and leaves its remote sessions running. Removing the machine you are viewing returns to Local, or shows Local as unavailable until it reconnects. Each profile stores an opaque ID, label, SSH target, explicit remote session, and enabled state in client state. Herdr does not store passwords, private keys, or other SSH credentials.
 
-Use `herdr machine status [<label-or-id>] [--json]` for fresh, noninteractive SSH and remote Herdr checks. `reachable` describes this check, not a TUI's current connection. Use `herdr machine reconnect <label-or-id>` in a terminal for SSH authentication and verification; it does not install or update Herdr. Open clients retry failed connections within 30 seconds. Clicking `! auth` or `! error` retries the connection; a failed attempt shows the latest error and CLI guidance; collapsed sidebars show `!`. See [Recovering SSH authentication](Docs-connecting-machines#recovering-ssh-authentication) for platform limits. For remote setup, use `herdr --remote workbox`, adding `--session <name>` only for a named session.
+Use `moo machine status [<label-or-id>] [--json]` for fresh, noninteractive SSH and remote Herdr checks. `reachable` describes this check, not a TUI's current connection. Use `moo machine reconnect <label-or-id>` in a terminal for SSH authentication and verification; it does not install or update Herdr. Open clients retry failed connections within 30 seconds. Clicking `! auth` or `! error` retries the connection; a failed attempt shows the latest error and CLI guidance; collapsed sidebars show `!`. See [Recovering SSH authentication](Docs-connecting-machines#recovering-ssh-authentication) for platform limits. For remote setup, use `moo --remote workbox`, adding `--session <name>` only for a named session.
 
 Workspace, tab, pane IDs, and agent names belong to a single server. Selecting a machine in the UI does not retarget CLI commands. Use the global **prefix** `--machine <label-or-id>` to route API commands to a saved SSH machine:
 
 ```bash
-herdr --machine "Build machine" agent list
-herdr --machine <profile-id> pane list
-herdr --machine "Build machine" agent prompt w1:p1 "review this change"
-herdr --machine "Build machine" worktree create --cwd /srv/project --branch review
+moo --machine "Build machine" agent list
+moo --machine <profile-id> pane list
+moo --machine "Build machine" agent prompt w1:p1 "review this change"
+moo --machine "Build machine" worktree create --cwd /srv/project --branch review
 ```
 
 The selector must match an enabled saved profile ID or a unique, case-sensitive label, not an arbitrary SSH hostname. The saved remote session is used; combining `--machine` with `--session` or `--remote` is an error. Without the prefix, commands retain their existing local session/socket behavior.
@@ -94,19 +94,19 @@ Local pane IDs are not inherited by remote commands. Use explicit remote IDs; `-
 ## Shell completions
 
 ```bash
-herdr completion zsh
-herdr completions zsh
-herdr completion bash
-herdr completion fish
-herdr completion powershell
-herdr completion elvish
+moo completion zsh
+moo completions zsh
+moo completion bash
+moo completion fish
+moo completion powershell
+moo completion elvish
 ```
 
 `completion` prints the script to stdout. `completions` is an alias. For a
 temporary zsh session, load the script directly:
 
 ```bash
-source <(herdr completion zsh)
+source <(moo completion zsh)
 ```
 
 For a persistent zsh setup, write the generated `_herdr` function somewhere on
@@ -114,7 +114,7 @@ your `fpath` before `compinit` runs:
 
 ```bash
 mkdir -p ~/.zfunc
-herdr completion zsh > ~/.zfunc/_herdr
+moo completion zsh > ~/.zfunc/_moo
 ```
 
 Then make sure your `.zshrc` contains:
@@ -128,20 +128,20 @@ compinit
 ## Server
 
 ```bash
-herdr server
-herdr server stop
-herdr server reload-config
-herdr server agent-manifests [--json]
-herdr server update-agent-manifests [--json]
-herdr server reload-agent-manifests
+moo server
+moo server stop
+moo server reload-config
+moo server agent-manifests [--json]
+moo server update-agent-manifests [--json]
+moo server reload-agent-manifests
 ```
 
-`herdr server` runs the headless server explicitly. Use it for supervised or service-style setups. `reload-config` applies reloadable settings without restarting panes. `agent-manifests` shows the active agent detection manifest sources, cached remote versions, and last remote update results. `update-agent-manifests` fetches remote manifest updates immediately, reloads them into the running server, and prints the updated manifest status; pass `--json` for the raw status response. `reload-agent-manifests` reloads agent detection manifests into the running server after local override edits.
+`moo server` runs the headless server explicitly. Use it for supervised or service-style setups. `reload-config` applies reloadable settings without restarting panes. `agent-manifests` shows the active agent detection manifest sources, cached remote versions, and last remote update results. `update-agent-manifests` fetches remote manifest updates immediately, reloads them into the running server, and prints the updated manifest status; pass `--json` for the raw status response. `reload-agent-manifests` reloads agent detection manifests into the running server after local override edits.
 
 ## Notifications
 
 ```bash
-herdr notification show <title> [--body TEXT] [--position top-left|top-right|bottom-left|bottom-right] [--sound none|done|request]
+moo notification show <title> [--body TEXT] [--position top-left|top-right|bottom-left|bottom-right] [--sound none|done|request]
 ```
 
 `notification show` uses the configured `[ui.toast]` delivery. `--position` only affects in-app Herdr toasts. `--sound` defaults to `none`; `done` and `request` play the existing finished and needs-attention sounds only when the notification is shown.
@@ -149,10 +149,10 @@ herdr notification show <title> [--body TEXT] [--position top-left|top-right|bot
 ## Sessions
 
 ```bash
-herdr session list [--json]
-herdr session attach <name>
-herdr session stop <name> [--json]
-herdr session delete <name> [--json]
+moo session list [--json]
+moo session attach <name>
+moo session stop <name> [--json]
+moo session delete <name> [--json]
 ```
 
 Use `default` as the session name when you need to stop the default session explicitly.
@@ -160,19 +160,19 @@ Use `default` as the session name when you need to stop the default session expl
 ## Workspaces
 
 ```bash
-herdr workspace list
-herdr workspace create [--cwd PATH] [--label TEXT] [--env KEY=VALUE] [--focus] [--no-focus]
-herdr workspace get <workspace_id>
-herdr workspace focus <workspace_id>
-herdr workspace rename <workspace_id> <label>
-herdr workspace report-metadata <workspace_id> --source ID [--token NAME=VALUE] [--clear-token NAME] [--seq N] [--ttl-ms N]
-herdr workspace close <workspace_id> [--group]
+moo workspace list
+moo workspace create [--cwd PATH] [--label TEXT] [--env KEY=VALUE] [--focus] [--no-focus]
+moo workspace get <workspace_id>
+moo workspace focus <workspace_id>
+moo workspace rename <workspace_id> <label>
+moo workspace report-metadata <workspace_id> --source ID [--token NAME=VALUE] [--clear-token NAME] [--seq N] [--ttl-ms N]
+moo workspace close <workspace_id> [--group]
 ```
 
 Create a workspace without stealing focus:
 
 ```bash
-herdr workspace create --cwd ~/project --label api --no-focus
+moo workspace create --cwd ~/project --label api --no-focus
 ```
 
 A workspace is a top-level project or work context. Creating one also creates its first tab and root pane. The JSON response exposes their IDs as `.result.workspace.workspace_id`, `.result.tab.tab_id`, and `.result.root_pane.pane_id`.
@@ -180,10 +180,10 @@ A workspace is a top-level project or work context. Creating one also creates it
 ## Worktrees
 
 ```bash
-herdr worktree list [--workspace ID | --cwd PATH] [--trust-repository]
-herdr worktree create [--workspace ID | --cwd PATH] [--branch NAME] [--base REF] [--path PATH] [--label TEXT] [--focus] [--no-focus] [--trust-repository]
-herdr worktree open [--workspace ID | --cwd PATH] (--path PATH | --branch NAME) [--label TEXT] [--focus] [--no-focus] [--trust-repository]
-herdr worktree remove --workspace ID [--force] [--trust-repository]
+moo worktree list [--workspace ID | --cwd PATH] [--trust-repository]
+moo worktree create [--workspace ID | --cwd PATH] [--branch NAME] [--base REF] [--path PATH] [--label TEXT] [--focus] [--no-focus] [--trust-repository]
+moo worktree open [--workspace ID | --cwd PATH] (--path PATH | --branch NAME) [--label TEXT] [--focus] [--no-focus] [--trust-repository]
+moo worktree remove --workspace ID [--force] [--trust-repository]
 ```
 
 Worktrees are normal Herdr workspaces with Git checkout provenance. `worktree create` creates a Git worktree checkout, opens it as a workspace, and groups it with the parent repo workspace. If `--branch` names an existing local branch, Herdr checks it out; otherwise it creates the branch from `--base` or `HEAD`. Without `--path`, Herdr creates the checkout under `<worktrees.directory>/<repo>/<branch-slug>`.
@@ -195,12 +195,12 @@ Git rejects repositories owned by another user by default. If you have independe
 ## Tabs
 
 ```bash
-herdr tab list [--workspace <workspace_id>]
-herdr tab create [--workspace <workspace_id>] [--cwd PATH] [--label TEXT] [--env KEY=VALUE] [--focus] [--no-focus]
-herdr tab get <tab_id>
-herdr tab focus <tab_id>
-herdr tab rename <tab_id> <label>
-herdr tab close <tab_id>
+moo tab list [--workspace <workspace_id>]
+moo tab create [--workspace <workspace_id>] [--cwd PATH] [--label TEXT] [--env KEY=VALUE] [--focus] [--no-focus]
+moo tab get <tab_id>
+moo tab focus <tab_id>
+moo tab rename <tab_id> <label>
+moo tab close <tab_id>
 ```
 
 A tab is another terminal layout inside a workspace. Without `--workspace`, `tab create` uses the active workspace and fails if none exists. Its JSON response exposes `.result.tab.tab_id` and `.result.root_pane.pane_id`. Closing a workspace's last tab also closes the workspace, matching the TUI close-tab action. If `confirm_close` is enabled and closing the tab would also close a whole worktree group, `tab close` returns a `confirmation_required` error instead.
@@ -212,25 +212,25 @@ Workspace and tab creation, and pane splitting, leave focus unchanged by default
 ## Panes
 
 ```bash
-herdr pane list [--workspace <workspace_id>]
-herdr pane current [--pane ID|--current]
-herdr pane get <pane_id>
-herdr pane layout [--pane ID|--current]
-herdr pane process-info [--pane ID|--current]
-herdr pane neighbor --direction left|right|up|down [--pane ID|--current]
-herdr pane edges [--pane ID|--current]
-herdr pane focus --direction left|right|up|down [--pane ID|--current]
-herdr pane resize --direction left|right|up|down [--amount FLOAT] [--pane ID|--current]
-herdr pane zoom [<pane_id>|--pane ID|--current] [--toggle|--on|--off]
-herdr pane rename <pane_id> <label>|--clear
-herdr pane input [<pane_id>|--pane ID|--current] --right-click herdr|pane
-herdr pane split [<pane_id>|--pane ID|--current] --direction right|down [--ratio FLOAT] [--cwd PATH] [--env KEY=VALUE] [--right-click herdr|pane] [--focus] [--no-focus]
-herdr pane swap --direction left|right|up|down [--pane ID|--current]
-herdr pane swap --source-pane ID --target-pane ID
-herdr pane move <pane_id> --tab <tab_id> --split right|down [--target-pane ID] [--ratio FLOAT] [--focus|--no-focus]
-herdr pane move <pane_id> --new-tab [--workspace ID] [--label TEXT] [--focus|--no-focus]
-herdr pane move <pane_id> --new-workspace [--label TEXT] [--tab-label TEXT] [--focus|--no-focus]
-herdr pane close <pane_id>
+moo pane list [--workspace <workspace_id>]
+moo pane current [--pane ID|--current]
+moo pane get <pane_id>
+moo pane layout [--pane ID|--current]
+moo pane process-info [--pane ID|--current]
+moo pane neighbor --direction left|right|up|down [--pane ID|--current]
+moo pane edges [--pane ID|--current]
+moo pane focus --direction left|right|up|down [--pane ID|--current]
+moo pane resize --direction left|right|up|down [--amount FLOAT] [--pane ID|--current]
+moo pane zoom [<pane_id>|--pane ID|--current] [--toggle|--on|--off]
+moo pane rename <pane_id> <label>|--clear
+moo pane input [<pane_id>|--pane ID|--current] --right-click herdr|pane
+moo pane split [<pane_id>|--pane ID|--current] --direction right|down [--ratio FLOAT] [--cwd PATH] [--env KEY=VALUE] [--right-click herdr|pane] [--focus] [--no-focus]
+moo pane swap --direction left|right|up|down [--pane ID|--current]
+moo pane swap --source-pane ID --target-pane ID
+moo pane move <pane_id> --tab <tab_id> --split right|down [--target-pane ID] [--ratio FLOAT] [--focus|--no-focus]
+moo pane move <pane_id> --new-tab [--workspace ID] [--label TEXT] [--focus|--no-focus]
+moo pane move <pane_id> --new-workspace [--label TEXT] [--tab-label TEXT] [--focus|--no-focus]
+moo pane close <pane_id>
 ```
 
 For pane commands that accept `--current`, Herdr uses the calling pane's
@@ -241,7 +241,7 @@ the calling pane when `MOO_PANE_ID` is available, otherwise the focused pane.
 The split response exposes the new pane ID as `.result.pane.pane_id`.
 
 `pane input --right-click pane` forwards unmodified right-click gestures to a
-mouse-reporting pane application. `herdr` restores the default pane menu.
+mouse-reporting pane application. `moo` restores the default pane menu.
 Right-clicking the pane frame still opens Herdr's menu. `pane split
 --right-click pane` applies the same policy to the new pane at creation.
 
@@ -250,9 +250,9 @@ After `pane move`, use `.result.move_result.pane.pane_id` for later commands. A 
 Read output:
 
 ```bash
-herdr pane read <pane_id> [--source visible|recent|recent-unwrapped|detection] [--lines N] [--format text|ansi] [--ansi] [--raw]
-herdr pane read <pane_id> --source visible --ansi
-herdr pane read <pane_id> --source recent-unwrapped --lines 120
+moo pane read <pane_id> [--source visible|recent|recent-unwrapped|detection] [--lines N] [--format text|ansi] [--ansi] [--raw]
+moo pane read <pane_id> --source visible --ansi
+moo pane read <pane_id> --source recent-unwrapped --lines 120
 ```
 
 `pane read` prints UTF-8 terminal text directly. ANSI escapes are stripped by default; use `--format ansi` or `--ansi` to preserve them where the source exposes styling. The `detection` source is always plain text. For recent sources, `--lines N` selects the last N rendered terminal rows before optional unwrapping; without it, reads default to 80 rows. For `visible` and `detection`, omitting `--lines` returns the full snapshot, while specifying it keeps the last N newline-delimited lines. `agent read` uses the same output and line behavior.
@@ -260,9 +260,9 @@ herdr pane read <pane_id> --source recent-unwrapped --lines 120
 Send input:
 
 ```bash
-herdr pane send-text <pane_id> <text>
-herdr pane send-keys <pane_id> <key> [key ...]
-herdr pane run <pane_id> <command>
+moo pane send-text <pane_id> <text>
+moo pane send-keys <pane_id> <key> [key ...]
+moo pane run <pane_id> <command>
 ```
 
 `<key>` uses Herdr key-combo syntax: plain printable keys such as `a`,
@@ -278,7 +278,7 @@ aliases for `ctrl+c`.
 Report agent state from custom hooks:
 
 ```bash
-herdr pane report-agent <pane_id> \
+moo pane report-agent <pane_id> \
   --source ID \
   --agent LABEL \
   --state idle|working|blocked|unknown \
@@ -288,7 +288,7 @@ herdr pane report-agent <pane_id> \
   [--agent-session-path PATH] \
   [-- RESUME_COMMAND...]
 
-herdr pane report-agent-session <pane_id> \
+moo pane report-agent-session <pane_id> \
   --source ID \
   --agent LABEL \
   [--seq N] \
@@ -297,7 +297,7 @@ herdr pane report-agent-session <pane_id> \
   [--session-start-source SOURCE] \
   [-- RESUME_COMMAND...]
 
-herdr pane release-agent <pane_id> \
+moo pane release-agent <pane_id> \
   --source ID \
   --agent LABEL \
   [--seq N]
@@ -316,7 +316,7 @@ Those commands include `foreground_cwd` when Herdr can resolve the cwd of the fo
 Report display-only pane metadata without taking over semantic state:
 
 ```bash
-herdr pane report-metadata <pane_id> \
+moo pane report-metadata <pane_id> \
   --source ID \
   [--agent LABEL] \
   [--applies-to-source ID] \
@@ -343,20 +343,20 @@ Metadata text is normalized before storage. Herdr trims surrounding whitespace, 
 For the pane-versus-agent model and complete orchestration examples, see [Agent automation](Docs-agent-automation).
 
 ```bash
-herdr agent list
-herdr agent get <target>
-herdr agent read <target> [--source visible|recent|recent-unwrapped|detection] [--lines N] [--format text|ansi] [--ansi]
-herdr agent send-keys <target> <key> [key ...]
-herdr agent prompt <target> <text> [--wait] [--until STATUS]... [--timeout MS]
-herdr agent rename <target> <name>|--clear
-herdr agent history [--pane ID] [--limit N]
-herdr agent handoff <from> <to> [--lines N] [--note TEXT]
-herdr agent focus <target>
-herdr agent wait <target> [--until STATUS]... [--timeout MS]
-herdr agent attach <target> [--takeover]
-herdr agent start <name> --kind KIND --pane ID [--timeout MS] [-- <agent-args...>]
-herdr agent explain <target> [--json|--verbose]
-herdr agent explain --file PATH --agent LABEL [--json|--verbose]
+moo agent list
+moo agent get <target>
+moo agent read <target> [--source visible|recent|recent-unwrapped|detection] [--lines N] [--format text|ansi] [--ansi]
+moo agent send-keys <target> <key> [key ...]
+moo agent prompt <target> <text> [--wait] [--until STATUS]... [--timeout MS]
+moo agent rename <target> <name>|--clear
+moo agent history [--pane ID] [--limit N]
+moo agent handoff <from> <to> [--lines N] [--note TEXT]
+moo agent focus <target>
+moo agent wait <target> [--until STATUS]... [--timeout MS]
+moo agent attach <target> [--takeover]
+moo agent start <name> --kind KIND --pane ID [--timeout MS] [-- <agent-args...>]
+moo agent explain <target> [--json|--verbose]
+moo agent explain --file PATH --agent LABEL [--json|--verbose]
 ```
 
 Agent targets are either a unique live agent name or the pane ID that currently hosts the agent. Terminal IDs and bare agent-kind labels are not agent targets. Agents started through `agent start` require a name; manually launched agents remain unnamed and use their pane ID.
@@ -382,11 +382,11 @@ Use `pane send-text`, `pane send-keys`, `pane run`, and `terminal attach` for or
 ## Direct terminal attach
 
 ```bash
-herdr terminal attach <terminal_id> [--takeover]
-herdr terminal session control <target> [--takeover] [--cols N] [--rows N]
-herdr terminal session observe <target> [--cols N] [--rows N]
-herdr terminal title set <title>
-herdr terminal title clear
+moo terminal attach <terminal_id> [--takeover]
+moo terminal session control <target> [--takeover] [--cols N] [--rows N]
+moo terminal session observe <target> [--cols N] [--rows N]
+moo terminal title set <title>
+moo terminal title clear
 ```
 
 Detach from direct attach with `ctrl+b q`. Send literal `ctrl+b` with `ctrl+b ctrl+b`.
@@ -420,7 +420,7 @@ the pane and other clients keep running. Quiet panes do not trigger this timeout
 Wait for output in a pane:
 
 ```bash
-herdr pane wait-output <pane_id> (--match <text> | --regex <pattern>) [--source visible|recent|recent-unwrapped] [--lines N] [--timeout MS] [--raw]
+moo pane wait-output <pane_id> (--match <text> | --regex <pattern>) [--source visible|recent|recent-unwrapped] [--lines N] [--timeout MS] [--raw]
 ```
 
 Use `pane wait-output` for normal commands and servers. Use `agent wait` for coding agents.
@@ -434,41 +434,41 @@ A timeout or `agent_prompt_stalled` does not prove the prompt was never delivere
 ## Integrations
 
 ```bash
-herdr integration install pi
-herdr integration install omp
-herdr integration install claude
-herdr integration install codex
-herdr integration install copilot
-herdr integration install devin
-herdr integration install droid
-herdr integration install kimi
-herdr integration install opencode
-herdr integration install kilo
-herdr integration install hermes
-herdr integration install qodercli
-herdr integration install qwen
-herdr integration install letta
-herdr integration install cursor
-herdr integration install mastracode
-herdr integration install grok
-herdr integration uninstall pi
-herdr integration uninstall omp
-herdr integration uninstall claude
-herdr integration uninstall codex
-herdr integration uninstall copilot
-herdr integration uninstall devin
-herdr integration uninstall droid
-herdr integration uninstall kimi
-herdr integration uninstall opencode
-herdr integration uninstall kilo
-herdr integration uninstall hermes
-herdr integration uninstall qodercli
-herdr integration uninstall qwen
-herdr integration uninstall letta
-herdr integration uninstall cursor
-herdr integration uninstall mastracode
-herdr integration uninstall grok
-herdr integration status [--outdated-only]
+moo integration install pi
+moo integration install omp
+moo integration install claude
+moo integration install codex
+moo integration install copilot
+moo integration install devin
+moo integration install droid
+moo integration install kimi
+moo integration install opencode
+moo integration install kilo
+moo integration install hermes
+moo integration install qodercli
+moo integration install qwen
+moo integration install letta
+moo integration install cursor
+moo integration install mastracode
+moo integration install grok
+moo integration uninstall pi
+moo integration uninstall omp
+moo integration uninstall claude
+moo integration uninstall codex
+moo integration uninstall copilot
+moo integration uninstall devin
+moo integration uninstall droid
+moo integration uninstall kimi
+moo integration uninstall opencode
+moo integration uninstall kilo
+moo integration uninstall hermes
+moo integration uninstall qodercli
+moo integration uninstall qwen
+moo integration uninstall letta
+moo integration uninstall cursor
+moo integration uninstall mastracode
+moo integration uninstall grok
+moo integration status [--outdated-only]
 ```
 
 ## Plugins
@@ -478,12 +478,12 @@ Plugin commands install and run local executable workflow plugins. A plugin is a
 Install, list, and remove plugins:
 
 ```bash
-herdr plugin install <owner>/<repo>[/subdir...] [--ref REF] [--yes]
-herdr plugin update [<plugin_id|owner/repo[/subdir...]>...] [--yes]
-herdr plugin list [--plugin ID] [--json]
-herdr plugin uninstall <plugin_id|owner/repo[/subdir...]>
-herdr plugin enable <plugin_id>
-herdr plugin disable <plugin_id>
+moo plugin install <owner>/<repo>[/subdir...] [--ref REF] [--yes]
+moo plugin update [<plugin_id|owner/repo[/subdir...]>...] [--yes]
+moo plugin list [--plugin ID] [--json]
+moo plugin uninstall <plugin_id|owner/repo[/subdir...]>
+moo plugin enable <plugin_id>
+moo plugin disable <plugin_id>
 ```
 
 `plugin install` accepts GitHub shorthand only, such as `ogulcancelik/herdr-plugin-examples/worktree-bootstrap`. It uses `git`, shows a trust preview in interactive terminals, runs supported manifest build commands, and stores GitHub installs in a Herdr-managed directory. Use `--yes` for noninteractive installs. `plugin update` refreshes every GitHub-managed plugin when no targets are given, or only the listed plugin ids or GitHub sources. It preserves each install's requested ref, skips unchanged commits and ignores locally linked plugins during bulk updates. Reinstalling a GitHub-managed plugin creates a new installation directory. Running plugins keep their original files; new invocations use the new installation. Installing over a locally linked plugin is refused. Plugin manifests must declare `min_herdr_version`; install and link fail when the plugin requires a newer Herdr binary. `plugin list` is human-readable by default; pass `--json` for the raw API response.
@@ -493,8 +493,8 @@ Plugin installation and enabled state are global to the current user. A plugin i
 Local development:
 
 ```bash
-herdr plugin link <path> [--disabled]
-herdr plugin unlink <plugin_id>
+moo plugin link <path> [--disabled]
+moo plugin unlink <plugin_id>
 ```
 
 `plugin link` accepts a plugin directory containing `herdr-plugin.toml` or a direct manifest path. Use it while authoring or testing a plugin from a local checkout. `plugin unlink` and `plugin uninstall` unregister the plugin and leave files in place so running plugins can finish. Updates and reinstalls also retain previous installations; new invocations use the replacement without a config reload. A later successful installation/update or server startup removes obsolete managed installations after the servers using them have exited. Config reload does not release old installations. Plugins must stop detached background processes before their parent command or pane exits; processes surviving server exit are not protected from cleanup. Legacy installations without cleanup tracking and locally linked files are retained. For GitHub installs, uninstall accepts either the plugin id or the same `owner/repo[/subdir...]` shorthand used by install. Actions, event hooks, panes, and link handlers are declared in the manifest; runtime action registration is not part of v1.
@@ -502,7 +502,7 @@ herdr plugin unlink <plugin_id>
 Config directory:
 
 ```bash
-herdr plugin config-dir <plugin_id>
+moo plugin config-dir <plugin_id>
 ```
 
 `plugin config-dir` prints the plugin's config directory. It creates the directory if needed and seeds it from legacy plugin config locations when present. Use it in setup docs and shell scripts to point users at a stable path for `.env` files and other user-editable config, separate from the managed plugin checkout.
@@ -510,8 +510,8 @@ herdr plugin config-dir <plugin_id>
 Actions:
 
 ```bash
-herdr plugin action list [--plugin ID]
-herdr plugin action invoke <action_id> [--plugin ID]
+moo plugin action list [--plugin ID]
+moo plugin action invoke <action_id> [--plugin ID]
 ```
 
 `plugin action invoke` starts the manifest command for an installed, enabled,
@@ -523,15 +523,15 @@ so qualified ids remain unambiguous even when plugin ids contain dots.
 Logs:
 
 ```bash
-herdr plugin log list [--plugin ID] [--limit N]
+moo plugin log list [--plugin ID] [--limit N]
 ```
 
 Managed terminal panes:
 
 ```bash
-herdr plugin pane open --plugin ID --entrypoint ID [--placement overlay|popup|split|tab|zoomed] [--width SIZE] [--height SIZE] [--workspace ID] [--target-pane PANE] [--direction right|down] [--cwd PATH] [--env KEY=VALUE] [--focus|--no-focus]
-herdr plugin pane focus <pane_id>
-herdr plugin pane close <pane_id>
+moo plugin pane open --plugin ID --entrypoint ID [--placement overlay|popup|split|tab|zoomed] [--width SIZE] [--height SIZE] [--workspace ID] [--target-pane PANE] [--direction right|down] [--cwd PATH] [--env KEY=VALUE] [--focus|--no-focus]
+moo plugin pane focus <pane_id>
+moo plugin pane close <pane_id>
 ```
 
 `plugin pane open` requires the plugin to be linked, enabled, and compatible

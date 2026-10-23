@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/plugins/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/plugins/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Plugins
 
@@ -28,7 +28,7 @@ the CLI or socket when they need to do more work.
 There is no separate plugin SDK or restricted command set. The entire Herdr CLI
 is the plugin API. Every command in the
 [CLI reference](Docs-cli-reference) is available to a plugin, and a plugin can
-run anything you can run yourself as `herdr ...`. Most plugins should call Herdr
+run anything you can run yourself as `moo ...`. Most plugins should call Herdr
 through `MOO_BIN_PATH`, which points at the running Herdr binary. That keeps
 plugins portable across Unix sockets and Windows named pipes. Use the
 [socket API](Docs-socket-api) when you want to send raw JSON requests yourself.
@@ -46,7 +46,7 @@ agent.
 
 Install or link plugins only from authors and repositories you trust. Before
 installing or linking one, skim the `herdr-plugin.toml` manifest and the scripts
-or binaries it runs. `herdr plugin install` shows a preview of the source and
+or binaries it runs. `moo plugin install` shows a preview of the source and
 the commands it will run in interactive terminals, so you can review before
 confirming. Use `--yes` for
 sources you already trust, and pin `--ref` when you want a specific revision.
@@ -176,22 +176,22 @@ available on the user's machine.
 Install an example plugin:
 
 ```bash
-herdr plugin install ogulcancelik/herdr-plugin-examples/agent-telegram-notify
-herdr plugin update
-herdr plugin config-dir examples.agent-telegram-notify
-herdr plugin list
-herdr plugin action list --plugin examples.agent-telegram-notify
+moo plugin install ogulcancelik/herdr-plugin-examples/agent-telegram-notify
+moo plugin update
+moo plugin config-dir examples.agent-telegram-notify
+moo plugin list
+moo plugin action list --plugin examples.agent-telegram-notify
 ```
 
 When you are authoring a local plugin, link the working directory instead:
 
 ```bash
-herdr plugin link /path/to/plugin
-herdr plugin config-dir example.layout
-herdr plugin action list --plugin example.layout
-herdr plugin action invoke example.layout.apply
-herdr plugin pane open --plugin example.layout --entrypoint board
-herdr plugin log list --plugin example.layout
+moo plugin link /path/to/plugin
+moo plugin config-dir example.layout
+moo plugin action list --plugin example.layout
+moo plugin action invoke example.layout.apply
+moo plugin pane open --plugin example.layout --entrypoint board
+moo plugin log list --plugin example.layout
 ```
 
 `plugin install` accepts GitHub shorthand only, such as
@@ -386,7 +386,7 @@ Community plugins are discoverable in the [marketplace](https://herdr.dev/plugin
 index of public GitHub repositories tagged with `herdr-plugin` that contain one
 or more `herdr-plugin.toml` files whose required metadata can be parsed. Plugins
 stay ordinary GitHub repositories: publish one, then share
-`herdr plugin install owner/repo[/subdir]`.
+`moo plugin install owner/repo[/subdir]`.
 
 To get plugins listed, add the GitHub topic `herdr-plugin` and place their
 manifests at the root or in subdirectories of the repository's default branch.

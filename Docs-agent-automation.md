@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/agent-automation/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/agent-automation/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Agent automation
 
@@ -25,10 +25,10 @@ Creating a workspace also creates its first tab and root pane; creating a tab cr
 Creation commands print JSON. Capture IDs from the response instead of predicting them:
 
 ```bash
-created=$(herdr workspace create --cwd ~/project --label api --no-focus)
+created=$(moo workspace create --cwd ~/project --label api --no-focus)
 pane_id=$(printf '%s\n' "$created" | jq -r '.result.root_pane.pane_id')
 
-split=$(herdr pane split "$pane_id" --direction right --no-focus)
+split=$(moo pane split "$pane_id" --direction right --no-focus)
 review_pane=$(printf '%s\n' "$split" | jq -r '.result.pane.pane_id')
 ```
 
@@ -51,14 +51,14 @@ An available shell pane is at its interactive shell prompt: the shell itself own
 Successful `agent start` returns only after Herdr detects the expected agent in the same terminal and marks it ready for interactive input. If detection reports `blocked` during startup, the command returns `agent_not_ready` immediately. The name remains available for `agent read` and `agent send-keys`, and becomes ready for prompts after detection reports `idle`. Startup waits for 30 seconds by default; `--timeout` must be greater than 3000 and no more than 300000 milliseconds.
 
 ```bash
-herdr agent start reviewer --kind codex --pane "$review_pane" -- -m gpt-5.4
+moo agent start reviewer --kind codex --pane "$review_pane" -- -m gpt-5.4
 ```
 
 Agents launched manually are detected automatically and can be addressed by pane ID. Give one a name when a stable human-readable target is useful:
 
 ```bash
-herdr agent get w1:p2
-herdr agent rename w1:p2 reviewer
+moo agent get w1:p2
+moo agent rename w1:p2 reviewer
 ```
 
 ## Choose the control surface
@@ -107,33 +107,33 @@ Wait commands have no default timeout and can wait indefinitely. On timeout or a
 Start a helper, give it work, and wait for that work to settle:
 
 ```bash
-split=$(herdr pane split --current --direction right --no-focus)
+split=$(moo pane split --current --direction right --no-focus)
 review_pane=$(printf '%s\n' "$split" | jq -r '.result.pane.pane_id')
-herdr agent start reviewer --kind codex --pane "$review_pane" -- -m gpt-5.4
-herdr agent prompt reviewer "Review the current diff" --wait --timeout 120000
-herdr agent read reviewer --source recent-unwrapped --lines 120
+moo agent start reviewer --kind codex --pane "$review_pane" -- -m gpt-5.4
+moo agent prompt reviewer "Review the current diff" --wait --timeout 120000
+moo agent read reviewer --source recent-unwrapped --lines 120
 ```
 
 Wait for an agent to ask for input, inspect it, and interact with its UI:
 
 ```bash
-herdr agent wait reviewer --until blocked --timeout 120000
-herdr agent read reviewer --source recent-unwrapped --lines 80
-herdr agent send-keys reviewer esc
+moo agent wait reviewer --until blocked --timeout 120000
+moo agent read reviewer --source recent-unwrapped --lines 80
+moo agent send-keys reviewer esc
 ```
 
 Hand one agent's recent output to another as a prompt:
 
 ```bash
-herdr agent wait builder --until idle --timeout 120000
-herdr agent handoff builder reviewer --lines 80 --note "Review this change"
+moo agent wait builder --until idle --timeout 120000
+moo agent handoff builder reviewer --lines 80 --note "Review this change"
 ```
 
 Run an ordinary process and wait for its output without treating it as an agent:
 
 ```bash
-herdr pane run w1:p3 "just test --watch"
-herdr pane wait-output w1:p3 --regex "passed|failed" --timeout 120000
+moo pane run w1:p3 "just test --watch"
+moo pane wait-output w1:p3 --regex "passed|failed" --timeout 120000
 ```
 
 See the [CLI reference](Docs-cli-reference) for the complete command and option list. Shell completions expose the same command tree interactively.

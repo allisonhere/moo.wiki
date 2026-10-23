@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/agent-skill/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/agent-skill/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Agent skill file
 
@@ -16,7 +16,7 @@ Herdr also serves a separate guide at [`herdr.dev/agent-guide.md`](https://herdr
 
 ## What the skill does
 
-The skill tells an agent to use the `herdr` CLI when `MOO_ENV=1` is set. That means the agent is running inside a Herdr-managed pane and can safely talk to the local Herdr socket.
+The skill tells an agent to use the `moo` CLI when `MOO_ENV=1` is set. That means the agent is running inside a Herdr-managed pane and can safely talk to the local Herdr socket.
 
 With the skill installed, an agent can:
 
@@ -26,7 +26,7 @@ With the skill installed, an agent can:
 - wait for servers, tests, or another agent to finish
 - start helper agents in sibling panes
 
-The skill is a Markdown instruction file for agents. If Herdr is already installed, run `herdr --skill` to print the release-matched copy bundled with that binary.
+The skill is a Markdown instruction file for agents. If Herdr is already installed, run `moo --skill` to print the release-matched copy bundled with that binary.
 
 ## Install it
 
@@ -46,12 +46,12 @@ Use the repository copy as the manual fallback and source of truth:
 https://github.com/herdrdev/herdr/blob/master/skills/herdr/SKILL.md
 ```
 
-For agents with a skill system, install that file as a skill named `herdr`. For agents without a skill system, paste the file into the agent's project or user instructions.
+For agents with a skill system, install that file as a skill named `moo`. For agents without a skill system, paste the file into the agent's project or user instructions.
 
 After installation, start the agent inside Herdr:
 
 ```bash
-herdr
+moo
 claude
 ```
 

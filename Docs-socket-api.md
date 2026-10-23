@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/socket-api/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/socket-api/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Socket API
 
@@ -28,12 +28,12 @@ The installed CLI can print the socket protocol schema bundled with that Herdr
 binary:
 
 ```bash
-herdr api schema
-herdr api schema --json
-herdr api schema --output herdr-api.schema.json
+moo api schema
+moo api schema --json
+moo api schema --output herdr-api.schema.json
 ```
 
-Plain `herdr api schema` prints a short summary. `--json` prints the full JSON
+Plain `moo api schema` prints a short summary. `--json` prints the full JSON
 Schema document for tools, and `--output PATH` writes that document to a file.
 The schema covers raw requests, success responses, error responses, emitted
 events, and subscription events.
@@ -56,43 +56,43 @@ The socket API can:
 Create a workspace:
 
 ```bash
-herdr workspace create --cwd ~/project --label api
+moo workspace create --cwd ~/project --label api
 ```
 
 Create a tab:
 
 ```bash
-herdr tab create --label logs
+moo tab create --label logs
 ```
 
 Split a pane and run a command:
 
 ```bash
-herdr pane split w1:p1 --direction right
-herdr pane run w1:p2 "npm test"
+moo pane split w1:p1 --direction right
+moo pane run w1:p2 "npm test"
 ```
 
 Inspect and rearrange panes:
 
 ```bash
-herdr pane layout --current
-herdr pane neighbor --direction right --current
-herdr pane resize --direction right --amount 0.1 --current
-herdr pane swap --direction right --current
-herdr pane zoom --on --current
-herdr pane split w1:p1 --direction right --ratio 0.333
+moo pane layout --current
+moo pane neighbor --direction right --current
+moo pane resize --direction right --amount 0.1 --current
+moo pane swap --direction right --current
+moo pane zoom --on --current
+moo pane split w1:p1 --direction right --ratio 0.333
 ```
 
 Wait for an agent:
 
 ```bash
-herdr agent wait w1:p1 --until done
+moo agent wait w1:p1 --until done
 ```
 
 Read pane output:
 
 ```bash
-herdr pane read w1:p2 --source recent --lines 50
+moo pane read w1:p2 --source recent --lines 50
 ```
 
 ## Raw methods
@@ -130,7 +130,7 @@ cannot be unconditionally replayed over a snapshot. Call `session.snapshot`
 again after reconnecting or when the local cache may be stale. Attached worktree provenance is included on workspace
 records. Full repo worktree discovery remains `worktree.list`.
 
-From the CLI, `herdr api snapshot` prints the live `session.snapshot` response
+From the CLI, `moo api snapshot` prints the live `session.snapshot` response
 as JSON for clients and agents that want a simple bootstrap command.
 
 Pane control methods use public pane ids such as `w1:p1`. Methods whose
@@ -162,7 +162,7 @@ On macOS, `pane.send_input` (used by `pane run`) and `agent.start` check the ter
 Herdr returns that pane. When it is omitted, Herdr returns the active focused
 pane.
 
-`pane.input.set` sets `right_click` to `herdr` or `pane` for one pane. `herdr`
+`pane.input.set` sets `right_click` to `moo` or `pane` for one pane. `moo`
 is the default. `pane` forwards unmodified right-click hold and drag gestures
 when the application requests terminal mouse reporting; otherwise Herdr falls
 back to its pane menu. Right-clicking the pane frame always opens Herdr's menu.
@@ -316,7 +316,7 @@ true when either zoom state or focus changed. Reason values are `single_pane`,
 The CLI wrapper for `notification.show` is:
 
 ```bash
-herdr notification show "build failed" --body "api workspace" --position top-left --sound request
+moo notification show "build failed" --body "api workspace" --position top-left --sound request
 ```
 
 Show a user notification through the configured toast delivery:
@@ -463,7 +463,7 @@ argv pane creation are not part of v1.
 Installed and linked plugins persist across restarts. Herdr writes a
 `plugins.json` registry file alongside `session.json` on `plugin.link`,
 `plugin.unlink`, `plugin.enable`, and `plugin.disable`. The
-`herdr plugin install` and `herdr plugin link` CLIs also write the same registry
+`moo plugin install` and `moo plugin link` CLIs also write the same registry
 when Herdr is not running, then startup loads it automatically. On startup,
 Herdr re-reads each manifest from its original path; if the file is missing or
 unparseable, the entry is kept with a `warnings` field so `plugin.list` surfaces
@@ -852,10 +852,10 @@ Use `events.subscribe` for lifecycle events. Dedicated wait helpers are document
 Use `pane.read` through the CLI unless you are writing a protocol client.
 
 ```bash
-herdr pane read w1:p1 --source visible --lines 80
-herdr pane read w1:p1 --source recent --lines 120
-herdr pane read w1:p1 --source recent-unwrapped --lines 120
-herdr pane read w1:p1 --source detection
+moo pane read w1:p1 --source visible --lines 80
+moo pane read w1:p1 --source recent --lines 120
+moo pane read w1:p1 --source recent-unwrapped --lines 120
+moo pane read w1:p1 --source detection
 ```
 
 `recent-unwrapped` is useful for logs because it ignores soft wrapping.
@@ -866,8 +866,8 @@ herdr pane read w1:p1 --source detection
 Use waits to coordinate agents and scripts.
 
 ```bash
-herdr agent wait w1:p1 --until done
-herdr agent wait w1:p1 --until blocked
+moo agent wait w1:p1 --until done
+moo agent wait w1:p1 --until blocked
 ```
 
 Agent waits observe semantic state, not arbitrary command completion.
@@ -930,7 +930,7 @@ Fields such as `last_check_unix`, `last_result`, `active_version`, `cached_remot
 }
 ```
 
-The response contains the same explain object printed by `herdr agent explain --json`, including the final state, manifest source and version, matched rule, evaluated rule evidence, skip-state reason, idle fallback reason, and `screen_detection_skip_reason` when a full lifecycle hook authority makes screen rules non-authoritative.
+The response contains the same explain object printed by `moo agent explain --json`, including the final state, manifest source and version, matched rule, evaluated rule evidence, skip-state reason, idle fallback reason, and `screen_detection_skip_reason` when a full lifecycle hook authority makes screen rules non-authoritative.
 
 Clients need a running server that supports `agent.explain`; after upgrading Herdr, restart or live-handoff the server before relying on this method.
 
@@ -960,7 +960,7 @@ or timed-out actions are also reported without ending the connection. Servers
 from before endpoint generation 1 need one final update.
 
 The numbered binary protocol remains for same-install and internal operations,
-including direct terminal attach and live handoff. Check `ping` or `herdr status`
+including direct terminal attach and live handoff. Check `ping` or `moo status`
 before using those operations across different builds. JSON API clients should
 ignore unknown fields and handle unsupported methods as normal errors.
 

@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/troubleshooting/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/troubleshooting/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Troubleshooting
 
@@ -11,8 +11,8 @@ _Diagnose common installation, terminal input, session, keybinding, and remote a
 Start with the versions and session status:
 
 ```bash
-herdr -V
-herdr status
+moo -V
+moo status
 ```
 
 Also record your operating system, outer terminal name and version, whether the session is local or remote, and whether tmux is involved.
@@ -66,14 +66,14 @@ Herdr deliberately does not rewrite modified arrows because terminal application
 
 ## Herdr updated, but the running session is still old
 
-Updating the binary does not replace a compatible server that is already running. Start Herdr again to use the updated client. If you also need server-side changes from the release, check `herdr status`, then stop the session and launch Herdr again:
+Updating the binary does not replace a compatible server that is already running. Start Herdr again to use the updated client. If you also need server-side changes from the release, check `moo status`, then stop the session and launch Herdr again:
 
 ```bash
-herdr server stop
-herdr
+moo server stop
+moo
 ```
 
-Stopping a server exits its pane processes. Named sessions use `herdr session stop <name>`. See [Install Herdr](Docs-install#update) for updater, package-manager, and live-handoff behavior.
+Stopping a server exits its pane processes. Named sessions use `moo session stop <name>`. See [Install Herdr](Docs-install#update) for updater, package-manager, and live-handoff behavior.
 
 ## Keychain-backed tools fail inside Herdr on macOS
 
@@ -86,21 +86,21 @@ launchctl managername
 `Background` is normal for automatically started macOS servers and does not by itself indicate a Keychain problem. If Keychain access fails and the server was started through SSH or a background job, stop it and start Herdr again from a normal GUI terminal:
 
 ```bash
-herdr server stop
-herdr
+moo server stop
+moo
 ```
 
 Stopping the server exits its pane processes. Herdr panes inherit the long-lived server's macOS launch context, so a server started through SSH or a background job may not have access to interactive Keychain services. See [Herdr issue #966](https://github.com/herdrdev/herdr/issues/966) for details.
 
 ## SSH or DNS fails after macOS logout
 
-Automatically started macOS servers use a per-user service context so logging out does not leave their panes with a dead connection to macOS services. Explicit `herdr server` launches retain their caller's context.
+Automatically started macOS servers use a per-user service context so logging out does not leave their panes with a dead connection to macOS services. Explicit `moo server` launches retain their caller's context.
 
 An older server can survive logout while losing user lookup and DNS. Symptoms include `No user exists for uid 501`, `Could not get manager name.`, and `curl: (6) Could not resolve host`. Logging back in does not repair that server. Stop the affected session and start Herdr from a GUI terminal in the new login. This ends live pane processes but restores the saved session layout. Live handoff preserves the source server's service context and existing pane processes. Older servers therefore need a full session restart to adopt this fix; handoff cannot repair their inherited context.
 
 If a newly started server still has this problem, check `moo-server.log` for `could not select persistent user service context`. Herdr keeps the inherited context if the required macOS APIs are unavailable. See [Herdr issue #4100](https://github.com/herdrdev/herdr/issues/4100).
 
-## The `herdr` command is not found
+## The `moo` command is not found
 
 Restart the terminal so it reloads its environment, then confirm the Herdr install directory is on `PATH`. For package-manager installs, use that package manager to update Herdr and expose it on `PATH`. See [Install Herdr](Docs-install#verify).
 
@@ -114,7 +114,7 @@ First confirm that normal OpenSSH works with `ssh <host>`. For a passphrase-prot
 
 ## Find diagnostic logs
 
-Herdr logs live in `~/.config/herdr/` by default:
+Herdr logs live in `~/.config/moo/` by default:
 
 ```text
 moo.log

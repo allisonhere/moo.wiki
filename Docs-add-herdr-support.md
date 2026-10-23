@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/add-herdr-support/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/add-herdr-support/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Add Herdr support to your agent
 
@@ -12,9 +12,9 @@ If you build a coding agent, you can make it a first-class citizen in Herdr from
 
 Once your agent reports to Herdr, users get:
 
-- your agent's name and `idle`, `working`, or `blocked` state in the sidebar and in `herdr agent list`
+- your agent's name and `idle`, `working`, or `blocked` state in the sidebar and in `moo agent list`
 - notifications when it finishes or needs a decision
-- `herdr agent wait` and other automation that waits on agent state
+- `moo agent wait` and other automation that waits on agent state
 - the same session back in the same pane after a Herdr server restart
 
 Herdr owns the integrations for agents whose vendors don't ship one. If you maintain your agent, owning the integration yourself means you can fix it on your own release schedule.
@@ -108,15 +108,15 @@ If your agent exits without releasing, Herdr notices once the pane is back at it
 Start your agent in a Herdr pane, then check what Herdr sees:
 
 ```bash
-herdr pane get "$MOO_PANE_ID"
-herdr agent list
+moo pane get "$MOO_PANE_ID"
+moo agent list
 ```
 
 To test restore without touching your normal session, use a separate named session:
 
-1. Start `herdr --session my-agent-test`, then run your agent in a pane.
-2. Stop that session with `herdr session stop my-agent-test`.
-3. Start `herdr --session my-agent-test` again. The pane should run your resume command and your agent should report again.
+1. Start `moo --session my-agent-test`, then run your agent in a pane.
+2. Stop that session with `moo session stop my-agent-test`.
+3. Start `moo --session my-agent-test` again. The pane should run your resume command and your agent should report again.
 
 ---
 

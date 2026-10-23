@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/session-state/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/session-state/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Session state and restore
 
@@ -26,7 +26,7 @@ Normal detach keeps the Herdr server running. Panes, shells, agents, servers, te
 Detach the client with `ctrl+b q`. Reattach later:
 
 ```bash
-herdr
+moo
 ```
 
 This is the strongest persistence path because the original processes never stop.
@@ -53,8 +53,8 @@ Herdr also keeps up to 48 layout snapshots in `session-snapshots/` beside `sessi
 
 Normal pane closures still update `session.json`. There are no recovery prompts and no automatic restoration of older snapshots. To recover a layout:
 
-1. Find the affected session directory with `herdr session list --json`.
-2. Stop that server (`herdr server stop` for the default session, or `herdr session stop <name>` for a named session).
+1. Find the affected session directory with `moo session list --json`.
+2. Stop that server (`moo server stop` for the default session, or `moo session stop <name>` for a named session).
 3. Keep a copy of its current `session.json`, then copy the chosen file from `session-snapshots/` over `session.json`. File modification times identify when snapshots were taken.
 4. Start the session again.
 
@@ -113,7 +113,7 @@ Native session restore requires these Herdr integration versions or newer:
 | Hermes Agent | `2` | `hermes --resume <id>` |
 | MastraCode | `1` | `mastracode --thread <id>` |
 
-Run `herdr integration status` to check installed integration versions. Reinstall outdated integrations with `herdr integration install <agent>`.
+Run `moo integration status` to check installed integration versions. Reinstall outdated integrations with `moo integration install <agent>`.
 
 Unsupported, missing, invalid, duplicated, or stale session references restore as normal shells in the saved pane directory.
 
@@ -132,13 +132,13 @@ Updated Unix servers can send more than 64 panes in one handoff by transferring 
 Live handoff is experimental and opt-in:
 
 ```bash
-herdr update --handoff
-herdr --remote workbox --handoff
+moo update --handoff
+moo --remote workbox --handoff
 ```
 
-Plain `herdr update` installs the new client and keeps endpoint-generation-1 servers running. Plain `herdr --remote workbox` also keeps a compatible remote server running across version differences. A stop is required only for the one-time upgrade from a pre-generation-1 server; use `--handoff` when you explicitly want to replace a supported running server without losing its pane processes.
+Plain `moo update` installs the new client and keeps endpoint-generation-1 servers running. Plain `moo --remote workbox` also keeps a compatible remote server running across version differences. A stop is required only for the one-time upgrade from a pre-generation-1 server; use `--handoff` when you explicitly want to replace a supported running server without losing its pane processes.
 
-`herdr update --handoff` only applies to installs managed by Herdr's own updater. Homebrew, mise, and Nix installs are updated through their package managers, so `herdr update` is disabled there and cannot perform live handoff.
+`moo update --handoff` only applies to installs managed by Herdr's own updater. Homebrew, mise, and Nix installs are updated through their package managers, so `moo update` is disabled there and cannot perform live handoff.
 
 ---
 

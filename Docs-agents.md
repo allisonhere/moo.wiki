@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/agents/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/agents/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Agents
 
@@ -20,7 +20,7 @@ Other agents still run normally in Herdr panes. They just show up as plain termi
 
 ### Supported by Herdr
 
-Herdr recognizes these agents and reads their state from what they draw on screen. To get the same session back after a Herdr server restart, install the agent's integration with `herdr integration install <name>`. See [Integrations](Docs-integrations) for what each one installs.
+Herdr recognizes these agents and reads their state from what they draw on screen. To get the same session back after a Herdr server restart, install the agent's integration with `moo integration install <name>`. See [Integrations](Docs-integrations) for what each one installs.
 
 | Agent | Integration | Notes |
 | --- | --- | --- |
@@ -93,20 +93,20 @@ Bundled manifests live inside Herdr. Herdr also checks herdr.dev for remote mani
 Local overrides can replace a remote or bundled manifest from the platform config directory:
 
 ```text
-~/.config/herdr/agent-detection/<agent>.toml
+~/.config/moo/agent-detection/<agent>.toml
 ```
 
 Local overrides always win. Without a local override, Herdr uses the newer compatible manifest between the cached remote manifest and the bundled manifest in the running binary. On debug builds, the same config helper may use a development directory such as `herdr-dev`. Invalid override files are ignored with a warning and Herdr falls back to the cached remote or bundled manifest for that agent.
 
 Remote manifests patch detection rules for agents Herdr already knows how to identify. Adding a completely new agent still requires a Herdr binary update for process detection, labels, and integration behavior.
 
-The running server loads active manifests into memory on startup. Automatic remote manifest updates reload that in-memory cache after new rules are written. Run `herdr server update-agent-manifests` to fetch remote manifest updates immediately and reload the running server. After editing a local override manually, restart Herdr or run `herdr server reload-agent-manifests` to apply the file to the running server.
+The running server loads active manifests into memory on startup. Automatic remote manifest updates reload that in-memory cache after new rules are written. Run `moo server update-agent-manifests` to fetch remote manifest updates immediately and reload the running server. After editing a local override manually, restart Herdr or run `moo server reload-agent-manifests` to apply the file to the running server.
 
-Use `herdr agent explain` when a pane shows the wrong state:
+Use `moo agent explain` when a pane shows the wrong state:
 
 ```bash
-herdr agent explain <target>
-herdr agent explain --file screen.txt --agent codex --json
+moo agent explain <target>
+moo agent explain --file screen.txt --agent codex --json
 ```
 
 Live explain is evaluated by the running server, so it reflects the active manifest cache. The explain output shows the agent, final state, whether screen detection was skipped by a full lifecycle authority, manifest source and version, cached remote version, local override shadowing, remote update status, matched rule, visible evidence flags, matcher and region evidence for evaluated rules, skipped-update reason for transcript viewers, and the idle fallback reason when no rule matched.
@@ -134,8 +134,8 @@ This is the main Herdr workflow: start several agents, let them work in parallel
 You can rename an agent target for display:
 
 ```bash
-herdr agent rename w1:p1 reviewer
-herdr agent rename reviewer --clear
+moo agent rename w1:p1 reviewer
+moo agent rename reviewer --clear
 ```
 
 Targets accept a unique live agent name or the pane ID that currently hosts the agent. Terminal IDs and bare agent-kind labels are not accepted.
@@ -147,12 +147,12 @@ In Moo you can also rename from the sidebar: right-click the agent row in the lo
 Integrations report lifecycle state as semantic state only. Add display customization separately with pane metadata tokens.
 
 ```bash
-herdr pane report-agent w1:p1 \
+moo pane report-agent w1:p1 \
   --source custom:indexer \
   --agent docs-bot \
   --state working
 
-herdr pane report-metadata w1:p1 \
+moo pane report-metadata w1:p1 \
   --source custom:indexer-display \
   --token summary=indexing
 ```
@@ -166,7 +166,7 @@ Agent sidebar rows can also opt into `terminal_title` or `terminal_title_strippe
 Attach your current terminal to one agent terminal instead of the full Herdr UI:
 
 ```bash
-herdr agent attach reviewer
+moo agent attach reviewer
 ```
 
 Detach with `ctrl+b q`. Send a literal `ctrl+b` with `ctrl+b ctrl+b`.
@@ -176,10 +176,10 @@ Scroll with the mouse wheel or plain page up/page down. Normal input jumps back 
 Use `--takeover` if another direct attach client already owns input:
 
 ```bash
-herdr agent attach reviewer --takeover
+moo agent attach reviewer --takeover
 ```
 
-Use `herdr terminal attach <terminal_id>` when you want the same direct attach behavior for a non-agent terminal.
+Use `moo terminal attach <terminal_id>` when you want the same direct attach behavior for a non-agent terminal.
 
 ---
 

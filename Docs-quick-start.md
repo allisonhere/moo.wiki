@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/quick-start/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/quick-start/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Quick start
 
@@ -11,7 +11,7 @@ _Create your first Herdr workspace and run agents in persistent terminal panes._
 If Herdr is not installed yet, see [Install](Docs-install). Then start Herdr from any project directory:
 
 ```bash
-herdr
+moo
 ```
 
 Herdr launches or attaches to your default background session. You do not manage sockets. If you detach, agents keep running.
@@ -32,7 +32,7 @@ With `ui.mouse_capture = false`, explicit hyperlinks are passed to the outer ter
 
 Windows Terminal can still intercept URLs it detects in visible text. For reliable plugin priority on those URLs, set `"experimental.detectURLs": false` in Windows Terminal's `settings.json`. This setting applies to all Windows Terminal profiles. Herdr does not change it.
 
-If you configure `ui.right_click_passthrough_modifier`, that modifier plus right-click sends right-click, hold, and drag gestures to mouse-reporting pane apps. To make normal right-click go to one pane app, choose **Send right-clicks to pane** from that pane's menu or run `herdr pane input --current --right-click pane` inside it. Right-click the pane frame to reopen Herdr's menu.
+If you configure `ui.right_click_passthrough_modifier`, that modifier plus right-click sends right-click, hold, and drag gestures to mouse-reporting pane apps. To make normal right-click go to one pane app, choose **Send right-clicks to pane** from that pane's menu or run `moo pane input --current --right-click pane` inside it. Right-click the pane frame to reopen Herdr's menu.
 
 ## Run an agent
 
@@ -64,18 +64,18 @@ If the prefix idea is new to you, [Keyboard](Docs-keyboard) explains what it is,
 
 ## Detach and come back
 
-Press `prefix+q` or simply close your terminal window. The Herdr server and every agent keep running. Run `herdr` again to reattach to the same session.
+Press `prefix+q` or simply close your terminal window. The Herdr server and every agent keep running. Run `moo` again to reattach to the same session.
 
 To end the session and stop its panes:
 
 ```bash
-herdr server stop
+moo server stop
 ```
 
 ## Where next
 
 - [Concepts](Docs-concepts) — the workspace, tab, pane, and agent model in two minutes.
-- [How to work with Herdr](Docs-how-to-work) — local, SSH, phone, and `herdr --remote` workflows.
+- [How to work with Herdr](Docs-how-to-work) — local, SSH, phone, and `moo --remote` workflows.
 - [Agents](Docs-agents) — supported agents, detection, and integrations that improve state accuracy.
 - [Configuration](Docs-configuration) — keybindings, themes, notifications, and everything else.
 

@@ -2,7 +2,7 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/concepts/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, and moo's additions included. moo uses `moo` where this page says `herdr`, `MOO_*` for `HERDR_*` and `~/.config/moo` for `~/.config/herdr`; to install moo see [Install](Install).
+> **Adapted from [Herdr's documentation](https://herdr.dev/docs/concepts/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
 
 # Concepts
 
@@ -57,14 +57,14 @@ Each client tracks which completions it has displayed. Viewing a completion in o
 
 ## Session
 
-A session is a persistent Herdr server namespace. The default `herdr` command attaches to the default session.
+A session is a persistent Herdr server namespace. The default `moo` command attaches to the default session.
 
 Named sessions are separate runtime namespaces:
 
 ```bash
-herdr session list
-herdr session attach work
-herdr session attach side-project
+moo session list
+moo session attach work
+moo session attach side-project
 ```
 
 Use workspaces first. Use named sessions when you need completely separate panes, sockets, and persisted runtime state.
@@ -82,7 +82,7 @@ Detach the client with `ctrl+b q`. The server and agents continue running.
 If you want to end the session and stop its panes, stop the server:
 
 ```bash
-herdr server stop
+moo server stop
 ```
 
 ## Modes
