@@ -22,6 +22,10 @@ moo plugin action invoke devswha.ovis.start
 
 It listens on `http://127.0.0.1:7317`. moo's startup hook then starts it with every moo server start.
 
+## Stopping with the server
+
+Ovis stops when its moo server does. Its supervisor watches the server's socket, and once the server has been unreachable for 10 seconds Ovis shuts itself down, so about 15 seconds after `moo server stop`, a crash or a kill. A quick stop and start of the server leaves it running, and the startup hook starts it again with the next server. Set `OVIS_STOP_WITH_MOO=0` in the plugin's `env` file to keep it running without a server, or `OVIS_HOST_GRACE_MS` to change the 10 seconds. Started by hand outside moo, it never stops itself. Needs the updated Ovis, so run `stop` then `start` once after updating.
+
 ## Autostart
 
 ```bash
