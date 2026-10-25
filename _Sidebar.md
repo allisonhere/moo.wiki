@@ -30,5 +30,7 @@
 - [Quick start](Docs-quick-start)
 - [Session state and restore](Docs-session-state)
 - [Socket API](Docs-socket-api)
+- [Teams API](Docs-teams-api)
+- [Teams](Docs-teams)
 - [Troubleshooting](Docs-troubleshooting)
 - [Windows support](Docs-windows-beta)

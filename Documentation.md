@@ -26,5 +26,7 @@ Generated from the repo's docs. Most pages are Herdr's documentation, adapted fo
 - [Quick start](Docs-quick-start): Create your first Herdr workspace and run agents in persistent terminal panes.
 - [Session state and restore](Docs-session-state): Understand what Herdr keeps live, restores after restart, replays from history, resumes through agent integrations, and hands off during updates.
 - [Socket API](Docs-socket-api): Control a running Herdr server from scripts, tools, and coding agents.
+- [Teams API](Docs-teams-api): The versioned local JSON API for Moo Teams - methods, events and replay, privacy rules, limits, errors, and a sample client.
+- [Teams](Docs-teams): How Moo Teams works and how to run it - from a goal to a reviewed plan, bounded work, selective memory, disagreements, costs and recovery - plus administration and upgrade notes.
 - [Troubleshooting](Docs-troubleshooting): Diagnose common installation, terminal input, session, keybinding, and remote access problems.
 - [Windows support](Docs-windows-beta): Native Windows support, workflows, and known limitations.
