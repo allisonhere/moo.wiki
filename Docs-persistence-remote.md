@@ -2,27 +2,25 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/persistence-remote/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
-
 # Persistence and remote access
 
-_Detach from Herdr, reattach later, use named sessions, and connect over SSH._
+_Detach from Moo, reattach later, use named sessions, and connect over SSH._
 
-Herdr keeps panes running in a background server. Your terminal client can detach and reconnect later.
+Moo keeps panes running in a background server. Your terminal client can detach and reconnect later.
 
-For the local, SSH, and `moo --remote` workflows, see [How to work with Herdr](Docs-how-to-work).
+For the local, SSH, and `moo --remote` workflows, see [How to work with Moo](Docs-how-to-work).
 
 ## Detach and reattach
 
 Detach the client with `ctrl+b q`; panes and agents keep running. Reattach by running `moo` again. Stop the session and its panes with `moo server stop`.
 
-When Herdr starts again after a full server stop, it restores the saved session shape. For what survives detach, server restart, screen history replay, native agent session restore, and live handoff, see [Session state and restore](Docs-session-state).
+When Moo starts again after a full server stop, it restores the saved session shape. For what survives detach, server restart, screen history replay, native agent session restore, and live handoff, see [Session state and restore](Docs-session-state).
 
 On Linux and macOS, the server ignores `SIGHUP`, so a hangup from its launching shell does not stop the panes. To stop it deliberately, use `moo server stop` or `SIGTERM`; scripts that previously used `SIGHUP` must change. Shutdown logs record the reason.
 
 ## Named sessions
 
-Use named sessions when you want independent Herdr servers.
+Use named sessions when you want independent Moo servers.
 
 ```bash
 moo session list
@@ -46,11 +44,11 @@ moo session delete side-project --json
 
 ## Saved SSH machines
 
-To keep Local and several SSH machines in one Herdr window, see [Connecting machines](Docs-connecting-machines). That guide covers setup, switching, reconnects, settings, and remote automation. Removing a saved machine only disconnects the client; it does not stop that machine's sessions.
+To keep Local and several SSH machines in one Moo window, see [Connecting machines](Docs-connecting-machines). That guide covers setup, switching, reconnects, settings, and remote automation. Removing a saved machine only disconnects the client; it does not stop that machine's sessions.
 
 ## Remote attach over SSH
 
-[How to work with Herdr](Docs-how-to-work) compares the connection paths. SSH to the server and run `moo` there for the tmux-style path, use [saved SSH machines](Docs-connecting-machines) for multi-machine work, or attach through SSH from your local machine:
+[How to work with Moo](Docs-how-to-work) compares the connection paths. SSH to the server and run `moo` there for the tmux-style path, use [saved SSH machines](Docs-connecting-machines) for multi-machine work, or attach through SSH from your local machine:
 
 ```bash
 moo --remote workbox
@@ -59,9 +57,9 @@ moo --remote ssh://you@server:2222
 
 Sidebar width, section split, collapsed groups, and agent sorting are saved locally for each remote target and session. Reattaching to the same target and session restores these preferences. Different SSH aliases or sessions have separate preferences.
 
-In this mode, the remote server owns the running panes and sends their terminal content and session state over SSH. Your local Herdr draws the UI, including its sidebar, menus, and theme. Because the client runs locally, Herdr can bridge local desktop features such as image clipboard paste into the remote session by copying the image to a remote temp file and pasting that path.
+In this mode, the remote server owns the running panes and sends their terminal content and session state over SSH. Your local Moo draws the UI, including its sidebar, menus, and theme. Because the client runs locally, Moo can bridge local desktop features such as image clipboard paste into the remote session by copying the image to a remote temp file and pasting that path.
 
-By default, `moo --remote` uses your local Herdr keybindings for that attach. This keeps local muscle memory even when the remote server has different config. After editing local keybindings, use the UI's `reload config` action to apply them without detaching. Use `--remote-keybindings server` when you want the remote server config instead. Local custom command keybindings are not sent, because those commands would run on the remote host.
+By default, `moo --remote` uses your local Moo keybindings for that attach. This keeps local muscle memory even when the remote server has different config. After editing local keybindings, use the UI's `reload config` action to apply them without detaching. Use `--remote-keybindings server` when you want the remote server config instead. Local custom command keybindings are not sent, because those commands would run on the remote host.
 
 For repeat targets, use your SSH config:
 
@@ -78,9 +76,9 @@ Then attach with:
 moo --remote workbox
 ```
 
-Remote attach and saved SSH machines support Linux, macOS, and Windows local clients connecting to Linux or macOS hosts on x86_64 and aarch64, or Windows hosts on x86_64. Windows ARM64 hosts are supported on a best-effort basis using the x64 build under Windows emulation; bugs and issues are expected. Explicit remote attach and saved-machine setup display an emulation note when the host reports ARM64. Local and remote versions do not need to match once both support the stable endpoint generation. On Linux and macOS hosts, Herdr prefers a compatible `moo` already on the remote `PATH`, then checks common direct, Homebrew, mise, and Nix profile install paths. On Windows hosts, Herdr checks `PATH` and the active managed release. If no compatible binary exists, interactive runs prompt to install or update one; non-interactive runs fail instead of modifying the host. Linux and macOS installs use `~/.local/bin/moo`; Windows installs use the complete Windows package and its app-local ConPTY runtime. If `~/.local/bin` is not on the remote `PATH`, Herdr warns after install.
+Remote attach and saved SSH machines support Linux, macOS, and Windows local clients connecting to Linux or macOS hosts on x86_64 and aarch64, or Windows hosts on x86_64. Windows ARM64 hosts are supported on a best-effort basis using the x64 build under Windows emulation; bugs and issues are expected. Explicit remote attach and saved-machine setup display an emulation note when the host reports ARM64. Local and remote versions do not need to match once both support the stable endpoint generation. On Linux and macOS hosts, Moo prefers a compatible `moo` already on the remote `PATH`, then checks common direct, Homebrew, mise, and Nix profile install paths. On Windows hosts, Moo checks `PATH` and the active managed release. If no compatible binary exists, interactive runs prompt to install or update one; non-interactive runs fail instead of modifying the host. Linux and macOS installs use `~/.local/bin/moo`; Windows installs use the complete Windows package and its app-local ConPTY runtime. If `~/.local/bin` is not on the remote `PATH`, Moo warns after install.
 
-By default, `moo --remote` runs remote setup and the bridge through a temporary SSH config that includes your SSH config first, then adds fallback keepalive settings. Existing user keepalive settings win. Linux and macOS clients also use a private per-attach control socket for connection reuse; Windows OpenSSH does not. Set `[remote].manage_ssh_config = false` to use plain `ssh` without Herdr's generated config or control socket.
+By default, `moo --remote` runs remote setup and the bridge through a temporary SSH config that includes your SSH config first, then adds fallback keepalive settings. Existing user keepalive settings win. Linux and macOS clients also use a private per-attach control socket for connection reuse; Windows OpenSSH does not. Set `[remote].manage_ssh_config = false` to use plain `ssh` without Moo's generated config or control socket.
 
 Remote attach uses your normal OpenSSH authentication. If the target uses a passphrase-protected key in a non-interactive shell, script, CI job, or mobile terminal that cannot show the passphrase prompt, load the key into ssh-agent first:
 
@@ -97,14 +95,14 @@ A version difference alone does not replace or restart a running remote server. 
 moo --remote workbox --handoff
 ```
 
-If you SSH into the server first and run `moo` there, Herdr runs entirely on the server and cannot access your local desktop clipboard beyond normal terminal text paste.
+If you SSH into the server first and run `moo` there, Moo runs entirely on the server and cannot access your local desktop clipboard beyond normal terminal text paste.
 
-For Linux and macOS hosts, Herdr can copy the current local binary when the platforms match. For Homebrew, mise, and Nix installs, when the platforms differ, or for Windows hosts, it downloads the matching release asset for the current client version from `https://herdr.dev/latest.json`.
+For a same-platform Linux or macOS host, Moo can copy the local binary when the remote copy is missing or older. Set `MOO_REMOTE_BINARY` to a compatible Moo binary or package for other targets. Moo never downloads an upstream binary as a fallback; Windows remote installation requires an explicit package.
 
-For local builds or custom packages, set `MOO_REMOTE_BINARY` to a local file path before running remote attach. Use a bare Herdr executable for Linux or macOS targets and a complete `herdr-windows-x86_64.zip` package for Windows targets.
+For local builds or custom packages, set `MOO_REMOTE_BINARY` to a local file path before running remote attach. Use a bare Moo executable for Linux or macOS targets and a complete `moo-windows-x86_64.zip` package for Windows targets.
 
 ```bash
-MOO_REMOTE_BINARY=target/release/herdr herdr --remote workbox
+MOO_REMOTE_BINARY=target/release/moo moo --remote workbox
 ```
 
 ## Remote named sessions
@@ -117,7 +115,7 @@ moo --remote workbox --session agents
 
 ## Direct terminal attach
 
-Full Herdr attach opens the whole workspace UI. Direct attach opens one server-owned terminal in your current terminal.
+Full Moo attach opens the whole workspace UI. Direct attach opens one server-owned terminal in your current terminal.
 
 Direct terminal attach is available on Linux and macOS, not native Windows.
 
@@ -167,6 +165,8 @@ base64 bytes, `terminal.resize` changes the controller viewport,
 `terminal.scroll` scrolls the attached viewport, `terminal.mouse` sends a mouse
 event at a cell to applications that enabled mouse reporting, and
 `terminal.release` closes the controller. Only one controller owns input and resize at a time.
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

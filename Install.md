@@ -1,77 +1,38 @@
-<a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
+<a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="Moo" width="40" align="left" /></a> <strong>Moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-# Install moo
+# Install Moo
 
-moo has its own installers and release downloads. The install steps on herdr.dev (and the [upstream install page](Docs-install) in this wiki) install **upstream Herdr**, not moo, so don't use them for this.
+Use the [installation guide](Docs-install) for supported downloads, source builds, updates, and platform limitations.
 
-## Prebuilt binary (Linux)
+## Linux binary
 
-Checksum-verified; installs to `~/.local/bin`. Set `MOO_VERSION` to pin a release.
+The installer verifies the release checksum and installs to `~/.local/bin`. Set `MOO_VERSION` to pin a release or `MOO_INSTALL_DIR` to change the destination.
 
-```bash
+```sh
 curl -fsSL https://raw.githubusercontent.com/allisonhere/moo/master/scripts/install.sh | sh
-```
-
-Make sure `~/.local/bin` is on your `PATH`, then run:
-
-```bash
 moo
 ```
 
-## Build from source (macOS, or any platform)
+## Source build
 
-You need:
+Install Rust and Zig **0.16.0**. Put Zig on `PATH` or set `ZIG=/path/to/zig`. On Linux or macOS:
 
-- a Rust toolchain compatible with the checkout (it follows `rust-toolchain` and `Cargo.lock`);
-- **Zig 0.16.0 exactly**, for the vendored libghostty-vt terminal core. Newer Zig (0.17) does not build it. Put `zig` on your `PATH` or set `ZIG=/path/to/zig`; with [mise](https://mise.jdx.dev), `mise use -g zig@0.16.0` pins it;
-- a real terminal emulator with ANSI and mouse support.
-
-```bash
+```sh
 git clone https://github.com/allisonhere/moo
 cd moo
 ./scripts/install-moo.sh
 ```
 
-That builds the locked release binary and installs it to `~/.local/bin`. Set `MOO_INSTALL_DIR` to choose another directory. The script does not edit your shell configuration.
-
-## Run from a checkout
-
-For development, run the debug build directly:
-
-```bash
-cargo run --bin moo
-```
-
-Debug builds use separate `moo-dev` directories, so they share no state with a release install.
-
-## Where things live
-
-| | Upstream Herdr | moo | moo debug build |
-| --- | --- | --- | --- |
-| Binary | `herdr` | `moo` | `moo` |
-| Config | `~/.config/herdr` | `~/.config/moo` | `~/.config/moo-dev` |
-| State and logs | `~/.local/state/herdr` | `~/.local/state/moo` | `~/.local/state/moo-dev` |
-| Environment variables | `HERDR_*` | `MOO_*` | `MOO_*` |
-
-moo never touches an upstream Herdr install.
+Windows requires a configured native build environment or an available Moo Windows archive, including its app-local ConPTY runtime. See [Windows support](Docs-windows-beta).
 
 ## Update
 
-moo does not fetch upstream Herdr updates, and `moo update` only explains this. To update, run the installer again (the one-line command above, or `git pull` and `./scripts/install-moo.sh`).
+Rerun the installer, or pull the desired source revision and rerun `./scripts/install-moo.sh`. `moo update` explains the update process; it does not download binaries.
 
-## Remove
+## Paths and removal
 
-```bash
-rm -f ~/.local/bin/moo
-rm -rf ~/.config/moo ~/.local/state/moo
-```
+Release builds use `~/.config/moo` and `~/.local/state/moo`. Debug builds use `moo-dev` directories. Deleting the binary leaves sessions and configuration in place. Back up needed data before deleting those directories.
 
-This does not touch upstream Herdr data.
+See the [Moo guide](Fork-guide) for troubleshooting and complete removal instructions.
 
-## Troubleshooting
-
-- **`zig executable not found`, or a Zig version error:** install Zig 0.16.0 (see above).
-- **`moo: command not found`:** `~/.local/bin` (or your `MOO_INSTALL_DIR`) is not on your `PATH`.
-- **`refusing to use a Moo socket inherited from another product`:** you started moo inside a managed pane of another product, such as upstream Herdr. Start it from a normal terminal.
-
-More is in the [fork guide](Fork-guide).
+[Credits and documentation changes](Docs-credits).

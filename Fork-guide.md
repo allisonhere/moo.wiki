@@ -4,23 +4,23 @@
 
 # Moo
 
-_Build, run, and use the downstream Moo development fork alongside upstream Herdr._
+_Build, configure, and use Moo for coding agents._
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="Moo logo" width="140" />
 </p>
 
-Moo is the temporary name for this downstream development fork. It keeps Herdr's terminal engine, agent detection, provider integrations, session format, and socket API, but runs as a separate application with its own binary, config, state, and sockets. It can sit next to upstream Herdr without either application attaching to the other's server.
+Moo is a terminal workspace for coding agents. It combines detachable sessions, agent detection, provider integrations, handoffs, teams, and a socket API. Its own binary, configuration, state, and sockets keep installations separate.
 
 > **Note**
-> Moo is experimental. Tagged GitHub releases are available, but the name, install paths, and release process can still change. Install only revisions or releases you trust.
+> Moo is experimental. Tagged GitHub releases are available; supported workflows and platform validation are still developing. Install only revisions or releases you trust.
 
 ## Requirements
 
 - A Rust toolchain compatible with the repository. Use the `rust-toolchain`/`Cargo.lock` versions the checkout expects.
 - [Zig](https://ziglang.org/download/) 0.16.0 for the vendored libghostty-vt terminal core. Put `zig` on your `PATH`, or set `ZIG=/path/to/zig` before building.
 - A terminal emulator with normal ANSI and mouse support. Moo is a TUI, so it needs a real terminal.
-- Linux is the primary development target. macOS and Windows build support is inherited from upstream, but this fork is not yet validated on every platform.
+- Linux is the primary development target. macOS and Windows build paths exist, but Moo is not yet validated on every platform.
 
 ## Build and install
 
@@ -54,7 +54,7 @@ or, after a build:
 ./target/debug/moo
 ```
 
-Debug builds use the `moo-dev` directories, so they do not share state with a release install or with upstream Herdr.
+Debug builds use the `moo-dev` directories, so they do not share state with a release install.
 
 ## Run
 
@@ -76,22 +76,22 @@ moo status server --json
 moo workspace list
 ```
 
-## Separate identity
+## Runtime paths
 
-Moo keeps upstream's session file format and socket protocol. It changes the application identity, the filesystem paths, and the environment variable prefix (`MOO_*` where upstream uses `HERDR_*`):
+Moo uses the `moo` binary and `MOO_*` environment variables. Release and debug builds keep separate configuration and state:
 
-| | Upstream Herdr | Moo release | Moo debug |
-| --- | --- | --- | --- |
-| Binary | `moo` | `moo` | `moo` |
-| Config | `~/.config/moo` | `~/.config/moo` | `~/.config/moo-dev` |
-| State and logs | `~/.local/state/moo` | `~/.local/state/moo` | `~/.local/state/moo-dev` |
-| Default sockets | under the config directory | under the config directory | under the config directory |
+| | Moo release | Moo debug |
+| --- | --- | --- |
+| Binary | `moo` | `moo` |
+| Config | `~/.config/moo` | `~/.config/moo-dev` |
+| State and logs | `~/.local/state/moo` | `~/.local/state/moo-dev` |
+| Default sockets | under the config directory | under the config directory |
 
-The socket file names are `moo.sock` and `moo-client.sock` inside the fork's own config directory. Agents, plugins, and integrations that moo launches receive the `MOO_*` variables.
+The socket file names are `moo.sock` and `moo-client.sock` inside Moo's own config directory. Agents, plugins, and integrations that moo launches receive the `MOO_*` variables.
 
 Moo tags panes it launches with `MOO_PRODUCT_ID=moo`. If it inherits a socket from a managed pane belonging to another product, it refuses to reuse that socket instead of attaching to an incompatible server.
 
-## What's different
+## Features
 
 ### Command palette
 
@@ -99,12 +99,13 @@ Press `prefix+space` to open the command palette. Type to filter with fuzzy matc
 
 ### Teams
 
-`moo teams init` creates a Teams store for the session (an owner credential and a durable event log), and `moo teams ui` opens a keyboard-first screen over it: a navigator (All teams, then Projects, Teams and Agents), a workspace with Terminals, Chat, Tasks and Decisions views, and an inspector for the selected team or agent. Once a store exists and the config is loaded, the command palette lists **teams: open screen**, **teams: decisions** and **teams: new team**, each opening the screen in a popup. `moo server reload-config` picks up a store created while the server was running.
+`moo teams ui` opens a keyboard-first screen for Teams, creating the session's store (an owner credential and a durable event log) the first time (`moo teams init` does that step on its own): a navigator (All teams, then Projects, Teams and Agents), a workspace with Terminals, Chat, Tasks and Decisions views, and an inspector for the selected team or agent. On Linux and macOS the command palette always lists **teams: open screen**, **teams: decisions** and **teams: new team**, each opening the screen in a pane over the current tab; close it with `q` to go back. The workspace views (Terminals, Chat, Tasks, Decisions) are folder-style tabs with a rounded top, and the open one joins the workspace below it (`1` to `4` switch).
 
 The screen adapts to the terminal: three areas from 100 columns, the side areas collapsing (`n` and `i` dock them) at 61 to 99, and one area at a time (Tab to switch) at 60 and below. `:` opens its own command palette with the commands that apply to what is selected, `?` lists the keys, `D` switches density, `A` uses ASCII glyphs, `H` makes focus high-contrast and `t` previews the built-in themes. It follows your configured theme.
 
 - **Decisions** shows approvals and conflicts. `a`, `d`, `v` and `x` open a confirmation with the exact scope before anything is sent, and only the Owner can decide. Text typed in chat is never an approval.
 - **Chat** messages start with `@lead`, `@dev`, `@qa` or `@agent-id` to address a role or one agent. The audience is sent as a field and enforced by the server, so scoped messages are readable only by the sender, the addressee and the Owner.
+- **Providers and models** (`P`, Owner only) declares the AI providers and models you use, prefers one per role (`p`) and gives a team's role one (`e`). It records your declaration and never checks it.
 - **Terminals**: `b` records which Moo pane runs an agent (and which provider), and Enter on a bound agent focuses that pane. Teams records the link; it does not start agents.
 - **New team** (`:` then *new team*) edits a draft, shows a review screen, and only then creates the credentials, the team spec and the team. *Propose a team from a goal* fills the same draft: the server runs the program named by `MOO_TEAMS_PROPOSER` in its own environment (goal on stdin, a JSON draft on stdout), or returns a plain template named from the goal. The screen only edits the draft; checking and creating the team are server methods any client can call, documented in the [Teams API](Docs-teams-api).
 
@@ -145,16 +146,16 @@ The left pane moves between sections with Up/Down or `j/k`. Press Right, `l` or 
 
 ### Web UI through the Ovis plugin
 
-The [Ovis](https://github.com/devswha/ovis) browser and phone client runs as a moo plugin: a chat view of each agent's transcript, approval cards, a live terminal and push alerts, served on `127.0.0.1:7317`. It needs a moo-compatible build, because stock Ovis expects herdr's names: use the [`moo` branch of the fork](https://github.com/allisonhere/ovis/tree/moo). Link a checkout of it with `moo plugin link <checkout>` and start it with `moo plugin action invoke devswha.ovis.start`; moo's startup hook then starts it with each server. Ovis stops with the server: about 15 seconds after `moo server stop` (or a crash) it shuts itself down, and a quick stop and start leaves it running; set `OVIS_STOP_WITH_MOO=0` to keep it running without a server. Turn autostart off with `moo plugin action invoke devswha.ovis.autostart-off`. Who can open it is a setting: **Settings → Phone & devices → Network access** in the app chooses *This PC only* (the default) or *Local network*, which answers only this PC and private addresses and refuses everything else. It needs `OVIS_TOKEN` or a paired device first. The same switch is the plugin actions `network-local` and `network-lan`. Anonymous usage counts are off unless you set `OVIS_TELEMETRY=1`. Setup, safety notes and known issues are on the [wiki](https://github.com/allisonhere/moo/wiki/Web-UI-with-Ovis).
+The [Ovis](https://github.com/devswha/ovis) browser and phone client runs as a moo plugin: a chat view of each agent's transcript, approval cards, a live terminal and push alerts, served on `127.0.0.1:7317`. Use the [Moo-compatible branch](https://github.com/allisonhere/ovis/tree/moo). Link a checkout of it with `moo plugin link <checkout>` and start it with `moo plugin action invoke devswha.ovis.start`; moo's startup hook then starts it with each server. Ovis stops with the server: about 15 seconds after `moo server stop` (or a crash) it shuts itself down, and a quick stop and start leaves it running; set `OVIS_STOP_WITH_MOO=0` to keep it running without a server. Turn autostart off with `moo plugin action invoke devswha.ovis.autostart-off`. Who can open it is a setting: **Settings → Phone & devices → Network access** in the app chooses *This PC only* (the default) or *Local network*, which answers only this PC and private addresses and refuses everything else. It needs `OVIS_TOKEN` or a paired device first. The same switch is the plugin actions `network-local` and `network-lan`. Anonymous usage counts are off unless you set `OVIS_TELEMETRY=1`. Setup, safety notes and known issues are on the [wiki](https://github.com/allisonhere/moo/wiki/Web-UI-with-Ovis).
 
 ### Remote machines
 
-Remote attach and saved SSH machines discover the fork's own `moo` binary on the remote host; they never discover or download upstream `moo`.
+Remote attach and saved SSH machines discover `moo` on the remote host.
 
-- For a same-platform POSIX remote, Moo installs the local fork binary when the remote copy is missing or older.
-- Set `MOO_REMOTE_BINARY` to an explicit fork binary or package to override the install source.
-- Windows remote installation requires an explicit package until fork-owned Windows packages exist. Moo will not fall back to an upstream Herdr asset.
-- SSH authentication, host-key handling, and connection setup are inherited from upstream.
+- For a same-platform POSIX remote, Moo installs the local Moo binary when the remote copy is missing or older.
+- Set `MOO_REMOTE_BINARY` to an explicit Moo binary or package to override the install source.
+- Windows remote installation requires an explicit Moo package; automatic installation is refused.
+- SSH authentication and host-key checks use the configured SSH client.
 
 ## Configuration
 
@@ -164,7 +165,7 @@ Moo reads `config.toml` from its own config directory. Print the full default co
 moo --default-config
 ```
 
-The [config reference](Docs-config-reference) lists every setting and keybinding. The rest of the upstream documentation applies, with `moo` in place of `moo`:
+The [config reference](Docs-config-reference) lists every setting and keybinding. Use these Moo guides:
 
 - [Supported agents](Docs-agents)
 - [Keyboard](Docs-keyboard)
@@ -175,7 +176,7 @@ The [config reference](Docs-config-reference) lists every setting and keybinding
 - [Socket API](Docs-socket-api)
 - [Troubleshooting](Docs-troubleshooting)
 
-The fork-specific keybinding is:
+The Moo keybinding is:
 
 ```toml
 [keys]
@@ -184,14 +185,14 @@ rename_agent = "prefix+shift+a"
 
 ## Update
 
-Moo does not consume upstream Herdr updates. To update, pull a reviewed fork revision and run the install script again:
+To update from source, pull a reviewed Moo revision and run the install script again. For a binary install, rerun the [Linux installer](Docs-install):
 
 ```sh
 git pull
 ./scripts/install-moo.sh
 ```
 
-`moo update` explains this instead of downloading an upstream binary.
+`moo update` explains the update process without downloading a binary.
 
 ## Release process
 
@@ -216,7 +217,7 @@ rm -f ~/.local/bin/moo
 rm -rf ~/.config/moo ~/.local/state/moo
 ```
 
-Removing the fork does not touch upstream Herdr data.
+These commands remove only Moo’s release data. Debug-build data lives in the separate `moo-dev` directories.
 
 ## Troubleshooting
 
@@ -230,7 +231,7 @@ ZIG=/path/to/zig cargo build --release --locked --bin moo
 
 ### `refusing to use a Moo socket inherited from another product`
 
-You launched Moo inside a managed pane belonging to another product, such as upstream Herdr. Start it from a normal terminal instead. If you intentionally want to bypass the inherited socket, clear the relevant variables:
+You launched Moo inside a managed pane belonging to another product, such as Herdr. Start it from a normal terminal instead. If you intentionally want to bypass the inherited socket, clear the relevant variables:
 
 ```sh
 env -u MOO_ENV -u MOO_PRODUCT_ID \
@@ -240,7 +241,7 @@ env -u MOO_ENV -u MOO_PRODUCT_ID \
 
 ### Nested moo is blocked
 
-Starting moo inside another moo session prints `nested moo is disabled by default`. Run outside the other session, or opt in explicitly in the fork config:
+Starting moo inside another moo session prints `nested moo is disabled by default`. Run outside the other session, or opt in explicitly in the Moo config:
 
 ```toml
 [experimental]
@@ -253,11 +254,11 @@ Add the install directory to your `PATH`, for example `~/.local/bin`.
 
 ### Remote setup or Windows attach fails
 
-Set `MOO_REMOTE_BINARY` to a compatible fork binary or package for the target machine. Windows remote installs are not available without an explicit package.
+Set `MOO_REMOTE_BINARY` to a compatible Moo binary or package for the target machine. Windows remote installs are not available without an explicit package.
 
 ### Logs
 
-Find the server log in the fork's config directory, for example `~/.config/moo/moo-server.log`.
+Find the server log in Moo's config directory, for example `~/.config/moo/moo-server.log`.
 
 ## Development
 
@@ -271,17 +272,19 @@ just check
 
 `just test` runs the Rust suite plus the repository contract tests. `just check` also runs formatting and the broader checks. The full toolchain expects `just`, `cargo-nextest`, and `bun`; the Windows cross-lint additionally needs `just setup-windows-cross` once to download the Microsoft SDK.
 
-The fork adds no telemetry, cloud account, or network dependency of its own. It uses the network only for the agent providers and remote machines you configure.
+Moo adds no telemetry or required cloud account. Network use includes configured agent providers and remote machines, optional remote agent-detection manifest checks, and explicitly requested downloads such as plugins and installer updates.
 
 ## Current limitations
 
 - The name **Moo** is temporary while product branding is undecided.
-- There are no fork-owned release downloads, update channel, or remote packages yet. POSIX remotes seed the local fork binary; Windows remotes need an explicit package.
+- Linux release downloads are available through the Moo installer. Self-update is disabled; rerun the installer to update. POSIX remotes seed the local Moo binary; Windows remotes need an explicit package.
 - The larger agent workspace features are still in progress: a unified agent dashboard and multi-agent orchestration are not part of this build. Agent status history is available through `moo agent history` and the **session replay** palette entry.
 
 ## Licensing
 
-Moo preserves the upstream Git history and the Apache-2.0 `LICENSE`. Keep the license text and upstream copyright notices when you redistribute a build.
+Moo is distributed under Apache-2.0. Keep the license text and applicable copyright notices when redistributing a build; see [credits](Docs-credits).
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

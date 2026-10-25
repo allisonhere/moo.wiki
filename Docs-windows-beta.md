@@ -2,33 +2,13 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/windows-beta/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
-
 # Windows support
 
 _Native Windows support, workflows, and known limitations._
 
-Native Windows support is generally available.
+Moo has native Windows code using ConPTY, but Windows workflows are experimental and have not all been validated for Moo. The Linux installer does not install Windows builds. Use a Moo Windows archive from [releases](https://github.com/allisonhere/moo/releases) when one is available, keeping `moo.exe` and its app-local ConPTY runtime together, or build from source in a configured native environment. See [Install](Docs-install).
 
-Herdr on Windows uses ConPTY and Windows process/runtime behavior instead of the Unix PTY model Herdr was originally built around. Most core workflows are supported, but some capabilities differ from Linux and macOS or remain platform-dependent. Windows may receive more platform-specific fixes as those remaining gaps close.
-
-Install Herdr natively on Windows with PowerShell:
-
-```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://herdr.dev/install.ps1 | iex"
-```
-
-If endpoint security blocks that fileless PowerShell command, open Command Prompt and run:
-
-```cmd
-curl.exe -fsSLo install.cmd https://herdr.dev/install.cmd && install.cmd && del install.cmd
-```
-
-Windows builds are available through both stable and preview update channels. New installs use stable by default, and stable is recommended for normal use. Existing preview installs stay on preview until you run `moo channel set stable`. If an older preview build rejects that command, run `moo update` once on preview and retry. Preview provides newer, less-tested fixes from `master` and may regress; opt in with `moo channel set preview` only when you want that tradeoff.
-
-The installer stores releases under `%USERPROFILE%\.herdr\packages\standalone\releases`, puts the active versioned release directory on PATH, keeps `%LOCALAPPDATA%\Programs\Herdr\bin` as a stable compatibility alias, and retains a small number of older releases so running processes do not block updates.
-
-For internal testing, `MOO_MANIFEST_URL` can point the installer at a custom manifest instead of Herdr's stable or preview manifest. Set `MOO_CHANNEL=preview` with a custom preview manifest.
+The following capabilities describe the implemented Windows paths; they are not a claim that every terminal and agent combination has been verified. Automatic remote installation requires an explicit package via `MOO_REMOTE_BINARY`.
 
 ## Supported on Windows
 
@@ -69,7 +49,7 @@ Either option allows ordinary local processes belonging to that account to contr
 
 Windows agent process detection scans descendants of the pane shell and recognizes direct agents plus common command wrappers, including npm/Node and Git Bash process chains. It follows Git Bash-launched agents across emulated `exec` boundaries, but it is not the same as Unix foreground process-group detection.
 
-Windows integration installation currently supports Pi, OMP, Claude Code, Codex, GitHub Copilot CLI, Devin CLI, OpenCode, Kilo Code CLI, Droid, Kimi Code CLI, Qoder CLI, and Antigravity CLI. Availability is narrower than on Unix; Herdr hides or rejects integrations whose install format is not supported on Windows.
+Windows integration installation currently supports Pi, OMP, Claude Code, Codex, GitHub Copilot CLI, Devin CLI, OpenCode, Kilo Code CLI, Droid, Kimi Code CLI, Qoder CLI, and Antigravity CLI. Availability is narrower than on Unix; Moo hides or rejects integrations whose install format is not supported on Windows.
 
 Plugins support `windows` as a manifest platform in preview. GitHub install, local link, build commands, actions, events, and plugin panes are best-effort on Windows. Commands are argv commands and must be Windows-compatible; Node package shims such as `npm`, `bun`, and `node` are expected to work when they are on `PATH`, while Unix-only examples using `sh` or Bash need Windows-specific alternatives. Platform filters skip unsupported build commands and return `platform_unsupported` for unsupported actions or panes.
 
@@ -85,7 +65,7 @@ Plugins support `windows` as a manifest platform in preview. GitHub install, loc
 | Kitty graphics rendering | terminal dependent |
 | Host cursor rendering | partial |
 
-Herdr can launch panes in the right directory and create the initial workspace from the directory where you started Herdr. After startup, the process field Herdr can inspect does not reliably track later logical `cd` changes in PowerShell. Use Herdr integrations or prompt shell integration for live cwd reporting.
+Moo can launch panes in the right directory and create the initial workspace from the directory where you started Moo. After startup, the process field Moo can inspect does not reliably track later logical `cd` changes in PowerShell. Use Moo integrations or prompt shell integration for live cwd reporting.
 
 During `moo --remote`, the configured remote image paste key reads a Windows clipboard image and transfers it to the remote host. Dropping one local image file into Windows Terminal also transfers that file and pastes its remote path.
 
@@ -98,17 +78,17 @@ switch_ascii_input_source_in_prefix = true
 
 Other Windows IMEs are not supported by this option yet. See [Configuration](Docs-configuration#prefix-input-source-switching).
 
-Some Windows agents can receive `ctrl+v` and read clipboard images directly. Herdr's own clipboard-image reader is not wired into local native Windows panes, so agent-native image paste remains dependent on the terminal and agent. Agent image-paste shortcuts such as `alt+v` do not add a Herdr-managed local clipboard bridge. Remote clipboard image bridging is supported separately through `moo --remote` to Linux, macOS, and Windows hosts.
+Some Windows agents can receive `ctrl+v` and read clipboard images directly. Moo's own clipboard-image reader is not wired into local native Windows panes, so agent-native image paste remains dependent on the terminal and agent. Agent image-paste shortcuts such as `alt+v` do not add a Moo-managed local clipboard bridge. Remote clipboard image bridging is supported separately through `moo --remote` to Linux, macOS, and Windows hosts.
 
-Kitty graphics is enabled by default and depends on the outer terminal. Herdr emits Kitty graphics protocol output on Windows as it does on other platforms. This path has been exercised with Windows WezTerm hosting Herdr through WSL, but native Windows terminal and ConPTY combinations are not all verified. Windows Terminal does not expose the Kitty graphics path Herdr uses. Set `[terminal].kitty_graphics = false` if the outer terminal mishandles graphics output.
+Kitty graphics is enabled by default and depends on the outer terminal. Moo emits Kitty graphics protocol output on Windows as it does on other platforms. This path has been exercised with Windows WezTerm hosting Moo through WSL, but native Windows terminal and ConPTY combinations are not all verified. Windows Terminal does not expose the Kitty graphics path Moo uses. Set `[terminal].kitty_graphics = false` if the outer terminal mishandles graphics output.
 
 ## Known caveats
 
 ### Cursor rendering
 
-Herdr relies on ConPTY for native Windows panes. The Windows terminal cursor path can expose intermediate positions while a multiplexer repaints the screen. A native cursor may flicker, jump, or briefly remain at an old position during active output. This behavior also reproduces in other native Windows terminal multiplexers and with direct VT cursor-position stress tests, so Herdr cannot eliminate it while preserving native cursor behavior.
+Moo relies on ConPTY for native Windows panes. The Windows terminal cursor path can expose intermediate positions while a multiplexer repaints the screen. A native cursor may flicker, jump, or briefly remain at an old position during active output. This behavior also reproduces in other native Windows terminal multiplexers and with direct VT cursor-position stress tests, so Moo cannot eliminate it while preserving native cursor behavior.
 
-To prioritize visual stability, the default `host_cursor = "auto"` draws Herdr's cursor as terminal cell content on native Windows and WSL. Other Linux and macOS clients continue to use the native terminal cursor. The drawn Windows cursor is steady and non-blinking, but it does not provide the outer terminal's native blink, shape, or cursor color.
+To prioritize visual stability, the default `host_cursor = "auto"` draws Moo's cursor as terminal cell content on native Windows and WSL. Other Linux and macOS clients continue to use the native terminal cursor. The drawn Windows cursor is steady and non-blinking, but it does not provide the outer terminal's native blink, shape, or cursor color.
 
 Windows does not use a drawn cursor to position IME composition and candidate UI. Korean, Japanese, or Chinese IME UI may therefore appear at the wrong location. If this affects you, opt back into the outer terminal cursor:
 
@@ -121,15 +101,15 @@ Native mode restores the IME anchor, but it can reintroduce occasional cursor fl
 
 ### Keyboard and mouse
 
-Windows terminals do not all report modified keys in the same shape. Herdr preserves mouse reporting and `ctrl+j` in Windows Terminal and Alacritty on Windows. The native Windows input path also preserves physical key presses, repeats, releases, standalone Escape, and `shift+enter` through default ConPTY panes. Modified keys still depend on the outer terminal reporting a distinct key event; if it reports `shift+enter` as plain Enter, Herdr can only forward plain Enter.
+Windows terminals do not all report modified keys in the same shape. Moo preserves mouse reporting and `ctrl+j` in Windows Terminal and Alacritty on Windows. The native Windows input path also preserves physical key presses, repeats, releases, standalone Escape, and `shift+enter` through default ConPTY panes. Modified keys still depend on the outer terminal reporting a distinct key event; if it reports `shift+enter` as plain Enter, Moo can only forward plain Enter.
 
-Windows packages include Microsoft's current app-local ConPTY runtime because the system ConPTY on older Windows 10 builds drops Kitty keyboard protocol sequences used by agents such as Kimi and Pi. Set `MOO_WINDOWS_CONPTY=system` before starting Herdr only when diagnosing a compatibility problem with the bundled runtime.
+Windows packages include Microsoft's current app-local ConPTY runtime because the system ConPTY on older Windows 10 builds drops Kitty keyboard protocol sequences used by agents such as Kimi and Pi. Set `MOO_WINDOWS_CONPTY=system` before starting Moo only when diagnosing a compatibility problem with the bundled runtime.
 
 ## Copy and paste
 
-Herdr's pane text copy works on Windows. Drag-select text inside a pane to copy through Herdr.
+Moo's pane text copy works on Windows. Drag-select text inside a pane to copy through Moo.
 
-For text paste, use `ctrl+shift+v` in Windows Terminal. Multiline text paste is bracketed so shells and agent prompts receive it as one paste instead of submitting each line separately. Hold `shift` and right-click to use the outer terminal paste action instead of sending the click through Herdr.
+For text paste, use `ctrl+shift+v` in Windows Terminal. Multiline text paste is bracketed so shells and agent prompts receive it as one paste instead of submitting each line separately. Hold `shift` and right-click to use the outer terminal paste action instead of sending the click through Moo.
 
 Windows clients also recover text when WezTerm wraps a complete sequence of Win32 character press/release pairs in raw paste markers. Mixed text and incomplete reports are not decoded by this compatibility rule. Literal clipboard text consisting entirely of matching Win32 reports is indistinguishable from this encoding and is decoded too.
 
@@ -141,7 +121,7 @@ Windows clients also recover text when WezTerm wraps a complete sequence of Win3
 | Live server handoff | unsupported |
 | Unix file-descriptor handoff | unsupported |
 | Unix foreground process groups | unsupported |
-| Herdr clipboard image bridge in local native panes | unsupported |
+| Moo clipboard image bridge in local native panes | unsupported |
 | Signed binary / SmartScreen avoidance | unsupported |
 
 From Windows Terminal, use the same remote command as Linux and macOS:
@@ -150,21 +130,23 @@ From Windows Terminal, use the same remote command as Linux and macOS:
 moo --remote workbox
 ```
 
-The target host can run Linux, macOS, or Windows. On Windows hosts, remote attach reuses a compatible package from `PATH` or the active managed release. Interactive direct attach and saved-machine setup prompt before installing or updating the complete package when needed. Background saved reconnect only discovers installed packages and cannot prompt for installation or updates. Herdr uses the installed Windows OpenSSH client and your SSH configuration. Windows OpenSSH does not use Herdr's Unix control-socket reuse, so key authentication through Windows `ssh-agent` is recommended to avoid repeated prompts during remote setup.
+The target host can run Linux, macOS, or Windows. On Windows hosts, remote attach reuses a compatible package from `PATH` or the active managed release. Interactive direct attach and saved-machine setup prompt before installing or updating the complete package when needed. Background saved reconnect only discovers installed packages and cannot prompt for installation or updates. Moo uses the installed Windows OpenSSH client and your SSH configuration. Windows OpenSSH does not use Moo's Unix control-socket reuse, so key authentication through Windows `ssh-agent` is recommended to avoid repeated prompts during remote setup.
 
-Windows updates run through the Windows installer and update the active versioned release path. New terminals and reconnected SSH sessions receive that path; start Herdr there to use the updated client. Compatible running servers keep their panes alive. Restart a server later only when you need server-side changes from the release. Live handoff is Unix-only.
+Windows updates run through the Windows installer and update the active versioned release path. New terminals and reconnected SSH sessions receive that path; start Moo there to use the updated client. Compatible running servers keep their panes alive. Restart a server later only when you need server-side changes from the release. Live handoff is Unix-only.
 
 ## Reporting Windows issues
 
 Include:
 
-- Herdr version.
+- Moo version.
 - Windows version.
 - Terminal app.
 - Shell, such as PowerShell or cmd.
 - Whether you used a named `MOO_SESSION`.
-- Relevant Herdr logs.
+- Relevant Moo logs.
 - Exact steps to reproduce.
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

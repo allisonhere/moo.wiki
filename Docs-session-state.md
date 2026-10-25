@@ -2,13 +2,11 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/session-state/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
-
 # Session state and restore
 
-_Understand what Herdr keeps live, restores after restart, replays from history, resumes through agent integrations, and hands off during updates._
+_Understand what Moo keeps live, restores after restart, replays from history, resumes through agent integrations, and hands off during updates._
 
-Herdr uses several state paths for different situations.
+Moo uses several state paths for different situations.
 
 ## What survives
 
@@ -21,7 +19,7 @@ Herdr uses several state paths for different situations.
 
 ## Live persistence
 
-Normal detach keeps the Herdr server running. Panes, shells, agents, servers, tests, and command processes keep running inside that server.
+Normal detach keeps the Moo server running. Panes, shells, agents, servers, tests, and command processes keep running inside that server.
 
 Detach the client with `ctrl+b q`. Reattach later:
 
@@ -33,23 +31,23 @@ This is the strongest persistence path because the original processes never stop
 
 ## Snapshot restore
 
-If the Herdr server stops and starts again, the original pane processes are gone. Herdr restores the saved session shape: workspaces, tabs, panes, cwd, layout, and focus.
+If the Moo server stops and starts again, the original pane processes are gone. Moo restores the saved session shape: workspaces, tabs, panes, cwd, layout, and focus.
 
 Snapshot restore does not preserve running shells, servers, tests, or arbitrary processes. Panes that cannot use a stronger restore path come back as new shells in their saved directories.
 
 If a saved directory is unavailable or the shell cannot start, the pane stays in the layout with an error instead of disappearing or moving to your home directory. Its saved directory and agent session reference remain intact. Fix the directory or shell configuration and restart the server to retry, or explicitly close the pane to remove it.
 
-When saving, Herdr prefers the live shell's directory where the operating system exposes it, and retains the last confirmed directory after the shell exits. Shell-reported directories remain the fallback on other platforms.
+When saving, Moo prefers the live shell's directory where the operating system exposes it, and retains the last confirmed directory after the shell exits. Shell-reported directories remain the fallback on other platforms.
 
-If `session.json` cannot be read or parsed, or requires a newer Herdr version, Herdr logs why loading failed. Before saving or clearing the replacement session, it preserves the original bytes in `session-backups/` beside `session.json` and logs the recovery path as `persist.backup`. A file missing at startup is checked again before the first save or clear. These failed-load recovery copies are separate from normal snapshot history.
+If `session.json` cannot be read or parsed, or requires a newer Moo version, Moo logs why loading failed. Before saving or clearing the replacement session, it preserves the original bytes in `session-backups/` beside `session.json` and logs the recovery path as `persist.backup`. A file missing at startup is checked again before the first save or clear. These failed-load recovery copies are separate from normal snapshot history.
 
-Herdr retains the three most recent recovery copies, pruning older copies only after a new copy is safely written. If preservation fails, autosave and shutdown leave the original untouched and log the failure; preservation is retried on the next save request. Copies are never restored automatically. To recover one, stop the affected server, copy the recovery file over its `session.json`, then restart. Recovery copies do not include pane screen history.
+Moo retains the three most recent recovery copies, pruning older copies only after a new copy is safely written. If preservation fails, autosave and shutdown leave the original untouched and log the failure; preservation is retried on the next save request. Copies are never restored automatically. To recover one, stop the affected server, copy the recovery file over its `session.json`, then restart. Recovery copies do not include pane screen history.
 
 ## Shutdown and snapshot recovery
 
-On Linux systems with systemd-logind, Herdr listens for the host shutdown warning and requests a short delay while it saves and stops. This happens before logind proceeds with shutdown. The operating system limits the delay; Herdr does not block shutdown indefinitely. This protection is unavailable without logind and does not cover forced shutdown, power loss, or processes killed before the warning arrives.
+On Linux systems with systemd-logind, Moo listens for the host shutdown warning and requests a short delay while it saves and stops. This happens before logind proceeds with shutdown. The operating system limits the delay; Moo does not block shutdown indefinitely. This protection is unavailable without logind and does not cover forced shutdown, power loss, or processes killed before the warning arrives.
 
-Herdr also keeps up to 48 layout snapshots in `session-snapshots/` beside `session.json`, on all platforms. The first saved layout is copied immediately. Later saves or clears can add a snapshot of the previous saved layout, at most once every 15 minutes. Unchanged snapshots are not duplicated. The interval survives server restarts, so a burst of pane exits or restarts cannot rotate away all older layouts. Recent changes may not be in the recovery snapshots.
+Moo also keeps up to 48 layout snapshots in `session-snapshots/` beside `session.json`, on all platforms. The first saved layout is copied immediately. Later saves or clears can add a snapshot of the previous saved layout, at most once every 15 minutes. Unchanged snapshots are not duplicated. The interval survives server restarts, so a burst of pane exits or restarts cannot rotate away all older layouts. Recent changes may not be in the recovery snapshots.
 
 Normal pane closures still update `session.json`. There are no recovery prompts and no automatic restoration of older snapshots. To recover a layout:
 
@@ -71,13 +69,13 @@ Pane screen history is off by default because pane output can include secrets, t
 pane_history = true
 ```
 
-When enabled, Herdr stores saved pane history in `session-history.json` next to `session.json`. Treat the Herdr config/session directory like terminal history.
+When enabled, Moo stores saved pane history in `session-history.json` next to `session.json`. Treat the Moo config/session directory like terminal history.
 
 History is replayed only when it matches the exact saved layout. History from a different layout, including after manual snapshot recovery, is ignored. Older history files without layout verification are also ignored; newly saved history can be replayed on the next restart.
 
 ## Native agent session restore
 
-Some agents can resume their own conversation sessions. Herdr can use official integration-reported session references to restart supported agent panes after a Herdr server restart.
+Some agents can resume their own conversation sessions. Moo can use official integration-reported session references to restart supported agent panes after a Moo server restart.
 
 Native agent session restore is enabled by default. Disable it with:
 
@@ -86,13 +84,13 @@ Native agent session restore is enabled by default. Disable it with:
 resume_agents_on_restore = false
 ```
 
-Herdr resumes panes that reported a native session reference through a current official Herdr integration, and panes whose agent reported its own resume command. See [Add Herdr support to your agent](Docs-add-herdr-support).
+Moo resumes panes that reported a native session reference through a current official Moo integration, and panes whose agent reported its own resume command. See [Add Moo support to your agent](Docs-add-herdr-support).
 
-After a client attaches and provides terminal size and theme context, Herdr resumes eligible restored agent panes across workspaces and tabs without waiting for each pane to be focused.
+After a client attaches and provides terminal size and theme context, Moo resumes eligible restored agent panes across workspaces and tabs without waiting for each pane to be focused.
 
-Native session restore requires these Herdr integration versions or newer:
+Native session restore requires these Moo integration versions or newer:
 
-| Agent | Minimum Herdr integration version | Resume command |
+| Agent | Minimum Moo integration version | Resume command |
 | --- | --- | --- |
 | Pi | `2` | `pi --session <path-or-id>` |
 | Antigravity CLI | `1` | `agy --conversation <id>` |
@@ -117,11 +115,11 @@ Run `moo integration status` to check installed integration versions. Reinstall 
 
 Unsupported, missing, invalid, duplicated, or stale session references restore as normal shells in the saved pane directory.
 
-If native agent session restore applies to a pane, Herdr resumes the agent session instead of replaying saved pane history for that pane.
+If native agent session restore applies to a pane, Moo resumes the agent session instead of replaying saved pane history for that pane.
 
 ## Live handoff
 
-Live handoff is for update and remote attach flows that need to replace a running Herdr server. It asks the old server to transfer live panes to the new server, so pane processes can keep running across the server replacement.
+Live handoff is for update and remote attach flows that need to replace a running Moo server. It asks the old server to transfer live panes to the new server, so pane processes can keep running across the server replacement.
 
 Unlike snapshot restore, pane history replay, and native agent session restore, handoff tries to keep the current processes alive rather than reconstructing state after the old server stops.
 
@@ -132,13 +130,12 @@ Updated Unix servers can send more than 64 panes in one handoff by transferring 
 Live handoff is experimental and opt-in:
 
 ```bash
-moo update --handoff
 moo --remote workbox --handoff
 ```
 
-Plain `moo update` installs the new client and keeps endpoint-generation-1 servers running. Plain `moo --remote workbox` also keeps a compatible remote server running across version differences. A stop is required only for the one-time upgrade from a pre-generation-1 server; use `--handoff` when you explicitly want to replace a supported running server without losing its pane processes.
+Moo does not self-update. `moo update`, including `--handoff`, does not install a new binary. Rerun the installer or rebuild from source. For remote attach, `moo --remote workbox` keeps a compatible server running; add `--handoff` only when intentionally replacing a supported server. See [Install](Docs-install) for manual updates.
 
-`moo update --handoff` only applies to installs managed by Herdr's own updater. Homebrew, mise, and Nix installs are updated through their package managers, so `moo update` is disabled there and cannot perform live handoff.
+[Credits and documentation changes](Docs-credits).
 
 ---
 

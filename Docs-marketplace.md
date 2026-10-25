@@ -2,13 +2,11 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/marketplace/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
-
 # Marketplace
 
-_Discover community Herdr plugins on GitHub, and get your own plugin listed._
+_Discover community Moo plugins on GitHub, and get your own plugin listed._
 
-The Herdr plugin marketplace indexes community plugins. Browse it at
+Moo can run compatible community plugins. The external Herdr marketplace is one place to discover them:
 [herdr.dev/plugins](https://herdr.dev/plugins/). The index covers public GitHub repositories; it
 is not a reviewed catalog.
 
@@ -22,7 +20,7 @@ or newest. Each card links to its source repository and lists every discovered
 plugin inside it.
 
 Discovery is automatic and unreviewed. A listing means a repository tagged
-itself, not that Herdr vetted it, so the
+itself, not that Moo or the catalog operator vetted it, so the
 [trust guidance](Docs-plugins#trust-and-security) applies before you install
 anything.
 
@@ -57,6 +55,8 @@ source directory. The index records the manifest path, `id`, `name`, `version`,
 `platforms`, and `min_herdr_version` together with the exact default-branch
 commit. Forks, archived repositories, repositories without a valid plugin
 manifest, and malformed manifest metadata are excluded.
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

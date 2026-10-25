@@ -10,7 +10,7 @@
 
 **Documentation**
 
-- [Add Herdr support to your agent](Docs-add-herdr-support)
+- [Add Moo support to your agent](Docs-add-herdr-support)
 - [Agent automation](Docs-agent-automation)
 - [Agent skill file](Docs-agent-skill)
 - [Agents](Docs-agents)
@@ -19,8 +19,9 @@
 - [Config reference](Docs-config-reference)
 - [Configuration](Docs-configuration)
 - [Connecting machines](Docs-connecting-machines)
-- [How to work with Herdr](Docs-how-to-work)
-- [Install Herdr](Docs-install)
+- [Credits and documentation changes](Docs-credits)
+- [How to work with Moo](Docs-how-to-work)
+- [Install Moo](Docs-install)
 - [Integrations](Docs-integrations)
 - [Keyboard](Docs-keyboard)
 - [Marketplace](Docs-marketplace)

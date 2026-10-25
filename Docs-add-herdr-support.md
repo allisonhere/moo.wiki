@@ -2,33 +2,31 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/add-herdr-support/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
+# Add Moo support to your agent
 
-# Add Herdr support to your agent
+_Report your coding agent's state and resume command to Moo from your own code, without adding native support to Moo._
 
-_Report your coding agent's state and resume command to Herdr from your own code, without adding native support to Herdr._
+If you build a coding agent, you can make it a first-class citizen in Moo from your own code. You don't need a pull request to Moo, and you don't need to wait for a Moo release.
 
-If you build a coding agent, you can make it a first-class citizen in Herdr from your own code. You don't need a pull request to Herdr, and you don't need to wait for a Herdr release.
-
-Once your agent reports to Herdr, users get:
+Once your agent reports to Moo, users get:
 
 - your agent's name and `idle`, `working`, or `blocked` state in the sidebar and in `moo agent list`
 - notifications when it finishes or needs a decision
 - `moo agent wait` and other automation that waits on agent state
-- the same session back in the same pane after a Herdr server restart
+- the same session back in the same pane after a Moo server restart
 
-Herdr owns the integrations for agents whose vendors don't ship one. If you maintain your agent, owning the integration yourself means you can fix it on your own release schedule.
+Moo owns the integrations for agents whose vendors don't ship one. If you maintain your agent, owning the integration yourself means you can fix it on your own release schedule.
 
 ## How it works
 
-Every process in a Herdr pane inherits these environment variables:
+Every process in a Moo pane inherits these environment variables:
 
 | Variable | Meaning |
 | --- | --- |
-| `MOO_ENV` | `1` inside Herdr |
+| `MOO_ENV` | `1` inside Moo |
 | `MOO_PANE_ID` | The pane your agent runs in |
-| `MOO_BIN_PATH` | The Herdr binary that owns this pane |
-| `MOO_SOCKET_PATH` | Herdr's API socket |
+| `MOO_BIN_PATH` | The Moo binary that owns this pane |
+| `MOO_SOCKET_PATH` | Moo's API socket |
 
 Your agent makes three kinds of reports through `"$MOO_BIN_PATH"`:
 
@@ -36,7 +34,7 @@ Your agent makes three kinds of reports through `"$MOO_BIN_PATH"`:
 2. **Resume command.** Report the command that reopens the current session.
 3. **Release.** Release the pane when your agent exits.
 
-Only report when `MOO_ENV=1` and the other variables are set. Outside Herdr, your integration should do nothing.
+Only report when `MOO_ENV=1` and the other variables are set. Outside Moo, your integration should do nothing.
 
 ## Report state
 
@@ -49,9 +47,9 @@ Only report when `MOO_ENV=1` and the other variables are set. Outside Herdr, you
 ```
 
 - Report `working` when a turn starts, `idle` when your agent is ready for input, and `blocked` when it needs the user to decide something. Add `--message` to explain a block.
-- `--agent` is the name users see. Use your own agent's name, not the name of an agent Herdr already supports.
-- `--source` identifies your integration. Keep it stable and unique. Don't start it with `herdr:`, because Herdr's own integrations use that prefix.
-- `--seq` is optional but recommended. It must increase with every report from your source, including across sessions and restarts of your agent. A timestamp works well. Herdr ignores reports whose number is not higher than the last one it accepted, so late or out-of-order reports can't overwrite newer state.
+- `--agent` is the name users see. Use your own agent's name, not the name of an agent Moo already supports.
+- `--source` identifies your integration. Keep it stable and unique. Don't start it with `herdr:`, because Moo's own integrations use that prefix.
+- `--seq` is optional but recommended. It must increase with every report from your source, including across sessions and restarts of your agent. A timestamp works well. Moo ignores reports whose number is not higher than the last one it accepted, so late or out-of-order reports can't overwrite newer state.
 
 To change how your agent appears without changing its state, such as a title or custom status text, see [Custom status labels](Docs-integrations#custom-status-labels).
 
@@ -71,14 +69,14 @@ Put the command that resumes the current session after `--`. Include the options
 
 You can attach the command to any state report, or send it with `pane report-agent-session` when only the session changes. Report it again whenever your agent switches sessions.
 
-After a Herdr server restart, Herdr opens the pane in the same directory and runs that command there. The command must follow these rules:
+After a Moo server restart, Moo opens the pane in the same directory and runs that command there. The command must follow these rules:
 
 - The first word is a plain command name on the user's `PATH`, such as `my-agent`, not a path.
 - No argument contains an apostrophe or a control character.
 - At most 64 arguments and 8 KiB in total.
-- Your source must hold the pane first, so send a state report with `report-agent` before or along with the command. Otherwise Herdr answers with `resume_not_accepted`.
+- Your source must hold the pane first, so send a state report with `report-agent` before or along with the command. Otherwise Moo answers with `resume_not_accepted`.
 
-Herdr rejects a command that breaks the first three rules with `invalid_resume_argv` and does not apply that report. Users can turn off resume with `[session] resume_agents_on_restore = false`.
+Moo rejects a command that breaks the first three rules with `invalid_resume_argv` and does not apply that report. Users can turn off resume with `[session] resume_agents_on_restore = false`.
 
 ## Release on exit
 
@@ -91,13 +89,13 @@ Herdr rejects a command that breaks the first three rules with `invalid_resume_a
 
 Releasing clears your agent's name, state, and resume command from the pane right away. Only release when the user actually quits. If your agent replaces one session with another in the same process, report the new session instead of releasing.
 
-If your agent exits without releasing, Herdr notices once the pane is back at its idle shell prompt and clears the agent and its resume command. This usually takes a second or two. It is a safety net, not a replacement for releasing.
+If your agent exits without releasing, Moo notices once the pane is back at its idle shell prompt and clears the agent and its resume command. This usually takes a second or two. It is a safety net, not a replacement for releasing.
 
 ## Keep it out of the way
 
-- Don't let Herdr slow your agent down. Send reports in the background or with a short timeout, and ignore failures.
+- Don't let Moo slow your agent down. Send reports in the background or with a short timeout, and ignore failures.
 - Send only the latest state. If several changes queue up while a report is in flight, drop the older ones.
-- Resume commands need Herdr 0.9.2 or later. Older versions ignore them, so state reports and release keep working there.
+- Resume commands need Moo 0.9.2 or later. Older versions ignore them, so state reports and release keep working there.
 
 ## Use the socket directly
 
@@ -105,7 +103,7 @@ If your agent exits without releasing, Herdr notices once the pane is back at it
 
 ## Check your integration
 
-Start your agent in a Herdr pane, then check what Herdr sees:
+Start your agent in a Moo pane, then check what Moo sees:
 
 ```bash
 moo pane get "$MOO_PANE_ID"
@@ -117,6 +115,8 @@ To test restore without touching your normal session, use a separate named sessi
 1. Start `moo --session my-agent-test`, then run your agent in a pane.
 2. Stop that session with `moo session stop my-agent-test`.
 3. Start `moo --session my-agent-test` again. The pane should run your resume command and your agent should report again.
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

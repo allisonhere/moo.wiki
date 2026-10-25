@@ -2,13 +2,11 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/cli-reference/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
-
 # CLI reference
 
-_Herdr commands for sessions, workspaces, tabs, panes, notifications, agents, waits, integrations, and status._
+_Moo commands for sessions, workspaces, tabs, panes, notifications, agents, waits, integrations, and status._
 
-Herdr’s CLI talks to the running server over the same local socket API used by integrations and agents.
+Moo’s CLI talks to the running server over the same local socket API used by integrations and agents.
 
 Most commands print JSON responses for deterministic automation in scripts.
 
@@ -20,19 +18,19 @@ API-backed commands use the same argument definitions for parsing, `--help`, and
 moo                         # launch or attach to the default session
 moo --remote workbox        # attach through SSH, using local keybindings
 moo --default-config        # print default config
-moo update                  # download and install from the configured channel
+moo update                  # explain how to install a newer Moo build manually
 moo completion zsh          # generate a zsh completion script
 moo channel show            # print stable or preview
-moo channel set preview     # opt into preview builds
-moo channel set stable      # return a direct install to stable
 moo --version               # print version
 ```
+
+`moo channel` retains an inherited channel preference; it does not provide Moo stable/preview downloads. Update with the [Moo installer](Docs-install#update).
 
 Optional launch and update settings:
 
 - Add `--session <name>` to use a named session instead of the default.
 - Add `--remote-keybindings server` to remote attach to use server keybindings instead of local ones.
-- Experimental live handoff requires explicit `--handoff` on `moo --remote` or `moo update`. It is not the normal setup or connection path; see [Updates](Docs-install#update).
+- Experimental live handoff requires explicit `--handoff` on `moo --remote`. It is not the normal setup or connection path; see [Updates](Docs-install#update).
 
 Status commands:
 
@@ -47,7 +45,7 @@ API schema commands:
 ```bash
 moo api schema
 moo api schema --json
-moo api schema --output herdr-api.schema.json
+moo api schema --output moo-api.schema.json
 ```
 
 `moo api schema` prints a short summary of the socket protocol schema bundled
@@ -66,13 +64,13 @@ moo machine enable <profile-id>
 moo machine remove <profile-id>
 ```
 
-In an interactive terminal, `machine add` discovers running sessions and lets you choose when several are running. No running sessions, or no Herdr installation, uses `default`; failed queries against an installed binary require an explicit choice. Add `--remote-session <name>` to skip discovery. Non-interactive commands use `default` unless that flag is supplied. `machine list` accepts optional `--json` for scripts. See [Connecting machines](Docs-connecting-machines) for the full setup and connection guide.
+In an interactive terminal, `machine add` discovers running sessions and lets you choose when several are running. No running sessions, or no Moo installation, uses `default`; failed queries against an installed binary require an explicit choice. Add `--remote-session <name>` to skip discovery. Non-interactive commands use `default` unless that flag is supplied. `machine list` accepts optional `--json` for scripts. See [Connecting machines](Docs-connecting-machines) for the full setup and connection guide.
 
 `machine add` checks the remote installation's capabilities, installs or updates with approval only when needed, and starts the requested session's background server before saving. Compatible release versions do not need to match. Run setup in an interactive terminal when installation or restart approval is required; failed or cancelled setup does not save a profile. Replacing a running server requires explicit approval with a default answer of No, and stops its pane processes. `machine add` never enables experimental handoff implicitly.
 
-Changes apply automatically to open local Herdr clients, normally within a second. Added or enabled machines connect in the background; renaming does not reconnect. Removing or disabling disconnects only that machine and leaves its remote sessions running. Removing the machine you are viewing returns to Local, or shows Local as unavailable until it reconnects. Each profile stores an opaque ID, label, SSH target, explicit remote session, and enabled state in client state. Herdr does not store passwords, private keys, or other SSH credentials.
+Changes apply automatically to open local Moo clients, normally within a second. Added or enabled machines connect in the background; renaming does not reconnect. Removing or disabling disconnects only that machine and leaves its remote sessions running. Removing the machine you are viewing returns to Local, or shows Local as unavailable until it reconnects. Each profile stores an opaque ID, label, SSH target, explicit remote session, and enabled state in client state. Moo does not store passwords, private keys, or other SSH credentials.
 
-Use `moo machine status [<label-or-id>] [--json]` for fresh, noninteractive SSH and remote Herdr checks. `reachable` describes this check, not a TUI's current connection. Use `moo machine reconnect <label-or-id>` in a terminal for SSH authentication and verification; it does not install or update Herdr. Open clients retry failed connections within 30 seconds. Clicking `! auth` or `! error` retries the connection; a failed attempt shows the latest error and CLI guidance; collapsed sidebars show `!`. See [Recovering SSH authentication](Docs-connecting-machines#recovering-ssh-authentication) for platform limits. For remote setup, use `moo --remote workbox`, adding `--session <name>` only for a named session.
+Use `moo machine status [<label-or-id>] [--json]` for fresh, noninteractive SSH and remote Moo checks. `reachable` describes this check, not a TUI's current connection. Use `moo machine reconnect <label-or-id>` in a terminal for SSH authentication and verification; it does not install or update Moo. Open clients retry failed connections within 30 seconds. Clicking `! auth` or `! error` retries the connection; a failed attempt shows the latest error and CLI guidance; collapsed sidebars show `!`. See [Recovering SSH authentication](Docs-connecting-machines#recovering-ssh-authentication) for platform limits. For remote setup, use `moo --remote workbox`, adding `--session <name>` only for a named session.
 
 Workspace, tab, pane IDs, and agent names belong to a single server. Selecting a machine in the UI does not retarget CLI commands. Use the global **prefix** `--machine <label-or-id>` to route API commands to a saved SSH machine:
 
@@ -87,7 +85,7 @@ The selector must match an enabled saved profile ID or a unique, case-sensitive 
 
 Supported commands are `workspace`, `worktree`, `tab`, `pane`, `notification`, `agent` (except `attach` and local `explain --file`), `api snapshot`, `status server`, and API-backed plugin commands (`link`, `unlink`, `enable`, `disable`, `list`, `action`, `log`, `pane`). Server commands support `stop`, `reload-config`, `agent-manifests`, and `reload-agent-manifests`. Local installation/configuration commands, plugin installation, session management, and interactive terminal attachment are not forwarded.
 
-Requests and responses travel through the JSON API over non-interactive SSH; API payloads are not interpolated into the SSH shell command. No open TUI is required, and the bridge never installs, starts, or restarts a server. Update the local CLI and remote Herdr installation to support machine forwarding, and keep the running remote server's API protocol compatible. Authentication, unavailable machines, and incompatible versions fail without falling back to Local. Requests are not automatically retried after connection failure.
+Requests and responses travel through the JSON API over non-interactive SSH; API payloads are not interpolated into the SSH shell command. No open TUI is required, and the bridge never installs, starts, or restarts a server. Update the local CLI and remote Moo installation to support machine forwarding, and keep the running remote server's API protocol compatible. Authentication, unavailable machines, and incompatible versions fail without falling back to Local. Requests are not automatically retried after connection failure.
 
 Local pane IDs are not inherited by remote commands. Use explicit remote IDs; `--current` cannot refer to the caller's local pane. Remote worktree paths must be absolute, `~`, or start with `~/` (expanded on the server); plugin link paths must be absolute. The prefix targets one machine at a time; combined listings and routing through another TUI's connections are not included.
 
@@ -109,7 +107,7 @@ temporary zsh session, load the script directly:
 source <(moo completion zsh)
 ```
 
-For a persistent zsh setup, write the generated `_herdr` function somewhere on
+For a persistent zsh setup, write the generated `_moo` function somewhere on
 your `fpath` before `compinit` runs:
 
 ```bash
@@ -144,7 +142,7 @@ moo server reload-agent-manifests
 moo notification show <title> [--body TEXT] [--position top-left|top-right|bottom-left|bottom-right] [--sound none|done|request]
 ```
 
-`notification show` uses the configured `[ui.toast]` delivery. `--position` only affects in-app Herdr toasts. `--sound` defaults to `none`; `done` and `request` play the existing finished and needs-attention sounds only when the notification is shown.
+`notification show` uses the configured `[ui.toast]` delivery. `--position` only affects in-app Moo toasts. `--sound` defaults to `none`; `done` and `request` play the existing finished and needs-attention sounds only when the notification is shown.
 
 ## Sessions
 
@@ -186,11 +184,11 @@ moo worktree open [--workspace ID | --cwd PATH] (--path PATH | --branch NAME) [-
 moo worktree remove --workspace ID [--force] [--trust-repository]
 ```
 
-Worktrees are normal Herdr workspaces with Git checkout provenance. `worktree create` creates a Git worktree checkout, opens it as a workspace, and groups it with the parent repo workspace. If `--branch` names an existing local branch, Herdr checks it out; otherwise it creates the branch from `--base` or `HEAD`. Without `--path`, Herdr creates the checkout under `<worktrees.directory>/<repo>/<branch-slug>`.
+Worktrees are normal Moo workspaces with Git checkout provenance. `worktree create` creates a Git worktree checkout, opens it as a workspace, and groups it with the parent repo workspace. If `--branch` names an existing local branch, Moo checks it out; otherwise it creates the branch from `--base` or `HEAD`. Without `--path`, Moo creates the checkout under `<worktrees.directory>/<repo>/<branch-slug>`.
 
-`workspace close` closes only Herdr state. Closing a primary workspace while linked-worktree workspaces are open requires `--group`; without it, the command leaves the group open and returns `workspace_group_close_required`. To delete the checkout, run `worktree remove`. It runs `git worktree remove`, never deletes the branch, and requires `--force` when Git refuses a dirty checkout.
+`workspace close` closes only Moo state. Closing a primary workspace while linked-worktree workspaces are open requires `--group`; without it, the command leaves the group open and returns `workspace_group_close_required`. To delete the checkout, run `worktree remove`. It runs `git worktree remove`, never deletes the branch, and requires `--force` when Git refuses a dirty checkout.
 
-Git rejects repositories owned by another user by default. If you have independently verified the repository, pass `--trust-repository` to trust its resolved path for that command only. Herdr does not change your Git configuration.
+Git rejects repositories owned by another user by default. If you have independently verified the repository, pass `--trust-repository` to trust its resolved path for that command only. Moo does not change your Git configuration.
 
 ## Tabs
 
@@ -233,19 +231,19 @@ moo pane move <pane_id> --new-workspace [--label TEXT] [--tab-label TEXT] [--foc
 moo pane close <pane_id>
 ```
 
-For pane commands that accept `--current`, Herdr uses the calling pane's
-`MOO_PANE_ID` when the command runs inside a Herdr pane. For `pane split`,
+For pane commands that accept `--current`, Moo uses the calling pane's
+`MOO_PANE_ID` when the command runs inside a Moo pane. For `pane split`,
 an explicit pane id or `--pane ID` splits that pane. An omitted target splits
 the calling pane when `MOO_PANE_ID` is available, otherwise the focused pane.
 `--current` requires a calling pane and errors when `MOO_PANE_ID` is unavailable.
 The split response exposes the new pane ID as `.result.pane.pane_id`.
 
 `pane input --right-click pane` forwards unmodified right-click gestures to a
-mouse-reporting pane application. `moo` restores the default pane menu.
-Right-clicking the pane frame still opens Herdr's menu. `pane split
+mouse-reporting pane application. `herdr` restores the default pane menu.
+Right-clicking the pane frame still opens Moo's menu. `pane split
 --right-click pane` applies the same policy to the new pane at creation.
 
-After `pane move`, use `.result.move_result.pane.pane_id` for later commands. A cross-workspace move changes the workspace-qualified pane ID; the prior value remains at `.result.move_result.previous_pane_id`. The running process keeps its launch-time `MOO_PANE_ID`, `MOO_TAB_ID`, and `MOO_WORKSPACE_ID`; Herdr retains the old pane ID as an alias for that terminal, so pane commands using `--current` still resolve it. A live agent name follows the terminal and continues to resolve after the move.
+After `pane move`, use `.result.move_result.pane.pane_id` for later commands. A cross-workspace move changes the workspace-qualified pane ID; the prior value remains at `.result.move_result.previous_pane_id`. The running process keeps its launch-time `MOO_PANE_ID`, `MOO_TAB_ID`, and `MOO_WORKSPACE_ID`; Moo retains the old pane ID as an alias for that terminal, so pane commands using `--current` still resolve it. A live agent name follows the terminal and continues to resolve after the move.
 
 Read output:
 
@@ -265,7 +263,7 @@ moo pane send-keys <pane_id> <key> [key ...]
 moo pane run <pane_id> <command>
 ```
 
-`<key>` uses Herdr key-combo syntax: plain printable keys such as `a`,
+`<key>` uses Moo key-combo syntax: plain printable keys such as `a`,
 special keys such as `enter`, `tab`, `esc`, `backspace`, `left`, `right`,
 `up`, and `down`, modifier chords such as `ctrl+h`, `control+j`, `alt+x`,
 and `shift+tab`, function keys such as `f1`, and named punctuation such as
@@ -305,11 +303,11 @@ moo pane release-agent <pane_id> \
 
 `report-agent-session` updates native session identity without reporting lifecycle state. `release-agent` ends that source's lifecycle authority when its agent process exits.
 
-Arguments after `--` are the command Herdr runs to resume this session after a server restart. The first argument must be a plain command name on `PATH`, and no argument may contain an apostrophe.
+Arguments after `--` are the command Moo runs to resume this session after a server restart. The first argument must be a plain command name on `PATH`, and no argument may contain an apostrophe.
 
 `pane get`, `pane list`, `agent get`, and `agent list` include a read-only `agent_session` object when an official integration has reported a native session reference. If no native session reference is stored, the field is omitted.
 
-Those commands include `foreground_cwd` when Herdr can resolve the cwd of the foreground process controlling the pane. The `cwd` field remains the pane/workspace cwd used for labels and follow-cwd behavior.
+Those commands include `foreground_cwd` when Moo can resolve the cwd of the foreground process controlling the pane. The `cwd` field remains the pane/workspace cwd used for labels and follow-cwd behavior.
 
 `pane get` and `pane list` include `scroll` when terminal scroll metrics are available. `scroll.offset_from_bottom == 0` means the pane is at the bottom of its scrollback.
 
@@ -332,11 +330,11 @@ moo pane report-metadata <pane_id> \
 
 `STATUS` is one of `idle`, `working`, `blocked`, `done`, or `unknown`. `--agent` and `--applies-to-source` guard only `--title`, `--display-agent`, and `--state-label`. They do not guard token patches; token reporters own clearing or TTL refresh. Use `--display-agent` to change the visible name.
 
-Metadata text is normalized before storage. Herdr trims surrounding whitespace, removes control characters, and caps `--title`, `--display-agent`, each `--state-label`, and token values at 80 characters. Empty normalized token values clear that key.
+Metadata text is normalized before storage. Moo trims surrounding whitespace, removes control characters, and caps `--title`, `--display-agent`, each `--state-label`, and token values at 80 characters. Empty normalized token values clear that key.
 
 `--token` patches one named display value; `--clear-token` removes one. Unmentioned tokens remain unchanged. Pane tokens are available to Agent sidebar rows as `$name`; workspace tokens are available to Space rows. TTL applies independently to the token keys updated by that call.
 
-`--source` and `--applies-to-source` must be 80 characters or fewer and may contain only ASCII letters, digits, colon, dot, underscore, and hyphen. `--ttl-ms` makes metadata expire automatically and must be between `1` and `86400000` milliseconds. Omit it for metadata that should stay until replaced, cleared, or the pane closes. `--seq` lets Herdr ignore stale reports from the same `--source`; stale reports are accepted by the API but ignored by pane state. A pane or workspace accepts sequenced token reports from at most 32 distinct sources during its lifetime; clearing or expiry does not release those source slots.
+`--source` and `--applies-to-source` must be 80 characters or fewer and may contain only ASCII letters, digits, colon, dot, underscore, and hyphen. `--ttl-ms` makes metadata expire automatically and must be between `1` and `86400000` milliseconds. Omit it for metadata that should stay until replaced, cleared, or the pane closes. `--seq` lets Moo ignore stale reports from the same `--source`; stale reports are accepted by the API but ignored by pane state. A pane or workspace accepts sequenced token reports from at most 32 distinct sources during its lifetime; clearing or expiry does not release those source slots.
 
 ## Agents
 
@@ -361,21 +359,21 @@ moo agent explain --file PATH --agent LABEL [--json|--verbose]
 
 Agent targets are either a unique live agent name or the pane ID that currently hosts the agent. Terminal IDs and bare agent-kind labels are not agent targets. Agents started through `agent start` require a name; manually launched agents remain unnamed and use their pane ID.
 
-`agent start` activates an existing available shell pane: the pane's interactive shell must own the foreground, with no foreground command, editor, or agent running. Topology must be created separately. Names are unique among live agents and must match `[a-z][a-z0-9_-]{0,31}`. The kind selects Herdr's canonical interactive executable, while arguments after `--` are passed to that executable. Supported kinds are `pi`, `claude`, `codex`, `gemini`, `cursor`, `devin`, `agy`, `cline`, `omp`, `mastracode`, `opencode`, `copilot`, `kimi`, `kiro`, `droid`, `amp`, `grok`, `hermes`, `kilo`, `qodercli`, `qwen`, `letta`, `maki`, and `muse`. A name follows the current pane occupant and is cleared when that agent exits, is released, or is replaced. Temporary detection uncertainty does not clear it.
+`agent start` activates an existing available shell pane: the pane's interactive shell must own the foreground, with no foreground command, editor, or agent running. Topology must be created separately. Names are unique among live agents and must match `[a-z][a-z0-9_-]{0,31}`. The kind selects Moo's canonical interactive executable, while arguments after `--` are passed to that executable. Supported kinds are `pi`, `claude`, `codex`, `gemini`, `cursor`, `devin`, `agy`, `cline`, `omp`, `mastracode`, `opencode`, `copilot`, `kimi`, `kiro`, `droid`, `amp`, `grok`, `hermes`, `kilo`, `qodercli`, `qwen`, `letta`, `maki`, and `muse`. A name follows the current pane occupant and is cleared when that agent exits, is released, or is replaced. Temporary detection uncertainty does not clear it.
 
 A successful start returns only after the expected agent owns the same terminal and is ready for interactive input. If detection reports `blocked` during startup, the command returns `agent_not_ready` immediately. The name remains available for `agent read` and `agent send-keys`, and becomes ready for prompts after detection reports `idle`. The default startup timeout is 30000 milliseconds; explicit values must be greater than 3000 and no more than 300000.
 
-`agent prompt` honors live bracketed-paste mode and writes text followed by delayed Enter as one ordered submission, including while the agent is working. Success without `--wait` acknowledges the writes, not the start of a turn. On Windows, Codex receives a paste boundary before Enter so submission does not depend on prompt size; the caller timeout includes submission time. If the agent is already `blocked`, it returns `agent_blocked` without sending input. With `--wait`, a prompt sent from another non-working state has up to five seconds after submission to produce an observed `working` or `blocked` state or Herdr returns `agent_prompt_stalled`; if the caller timeout expires first, Herdr returns the normal `timeout` error. This prevents unrelated `idle`, `done`, or session changes from completing the wait. After activity is observed, it waits for the first requested settled status. It does not track individual turns. If the agent is already working, completion of that active turn may satisfy the wait. `--until` narrows the matching states and is rejected unless `--wait` is also present. Standalone `agent wait` returns immediately when the current status matches. Both default to `idle`, `done`, or `blocked`; use `--until unknown` explicitly when needed.
+`agent prompt` honors live bracketed-paste mode and writes text followed by delayed Enter as one ordered submission, including while the agent is working. Success without `--wait` acknowledges the writes, not the start of a turn. On Windows, Codex receives a paste boundary before Enter so submission does not depend on prompt size; the caller timeout includes submission time. If the agent is already `blocked`, it returns `agent_blocked` without sending input. With `--wait`, a prompt sent from another non-working state has up to five seconds after submission to produce an observed `working` or `blocked` state or Moo returns `agent_prompt_stalled`; if the caller timeout expires first, Moo returns the normal `timeout` error. This prevents unrelated `idle`, `done`, or session changes from completing the wait. After activity is observed, it waits for the first requested settled status. It does not track individual turns. If the agent is already working, completion of that active turn may satisfy the wait. `--until` narrows the matching states and is rejected unless `--wait` is also present. Standalone `agent wait` returns immediately when the current status matches. Both default to `idle`, `done`, or `blocked`; use `--until unknown` explicitly when needed.
 
-`idle` and `done` both mean ready for input. The CLI/API uses the server's seen state: `done` is idle but not yet marked seen, explicit `pane focus` / `agent focus` commands mark the target seen, and reads do not. Each TUI client tracks viewed completions independently, so its Done badge can differ from the CLI or another client. `blocked` means Herdr recognized an approval or question UI. `unknown` means an agent is present but Herdr cannot classify it confidently, not that its work succeeded.
+`idle` and `done` both mean ready for input. The CLI/API uses the server's seen state: `done` is idle but not yet marked seen, explicit `pane focus` / `agent focus` commands mark the target seen, and reads do not. Each TUI client tracks viewed completions independently, so its Done badge can differ from the CLI or another client. `blocked` means Moo recognized an approval or question UI. `unknown` means an agent is present but Moo cannot classify it confidently, not that its work succeeded.
 
 `agent history` prints recorded agent status changes (newest last, default 100, at most 500 retained across restarts). `--pane` limits it to one pane. The TUI's command palette has a **session replay** entry that shows the same timeline for the focused pane.
 
 `agent handoff` reads the last `--lines` lines (default 40) of `<from>`'s recent output and submits them to `<to>` as a prompt, preceded by `--note` when given. It is two ordinary requests, `agent read` then `agent prompt`, so the usual checks apply: a blocked target returns `agent_blocked`, and a source with no output hands off nothing and exits 1. It copies what is on screen at that moment, not the agent's final answer. The TUI's command palette has an **agent handoff** entry that does the same with a picker.
 
-`agent send-keys` sends logical terminal keys such as `enter`, `up`, `esc`, or `ctrl+c`. Herdr validates every key before writing any bytes. `agent read` reads the resolved terminal stream, and `agent rename` names an already detected agent.
+`agent send-keys` sends logical terminal keys such as `enter`, `up`, `esc`, or `ctrl+c`. Moo validates every key before writing any bytes. `agent read` reads the resolved terminal stream, and `agent rename` names an already detected agent.
 
-`agent explain` asks the running server to classify the same bottom-buffer detection snapshot used by screen detection, so live output reflects the server's active manifest cache. Because this uses the `agent.explain` socket method, restart or hand off to an updated server after upgrading Herdr before using live explain. Use `--file PATH --agent LABEL` to explain a saved fixture locally instead. The default output shows the agent, final state, manifest source and version, matched rule with its region evidence, and any fallback, skip, or warning reasons. Add `--verbose` for visible evidence flags, cached remote version, local override shadowing, remote update status, and the full evaluated-rules list with matcher and region evidence. Add `--json` for issue reports or tests.
+`agent explain` asks the running server to classify the same bottom-buffer detection snapshot used by screen detection, so live output reflects the server's active manifest cache. Because this uses the `agent.explain` socket method, restart or hand off to an updated server after upgrading Moo before using live explain. Use `--file PATH --agent LABEL` to explain a saved fixture locally instead. The default output shows the agent, final state, manifest source and version, matched rule with its region evidence, and any fallback, skip, or warning reasons. Add `--verbose` for visible evidence flags, cached remote version, local override shadowing, remote update status, and the full evaluated-rules list with matcher and region evidence. Add `--json` for issue reports or tests.
 
 Use `pane send-text`, `pane send-keys`, `pane run`, and `terminal attach` for ordinary terminals, servers, tests, shells, or low-level terminal control. Use `pane run` when you want to submit a command with Enter.
 
@@ -401,7 +399,7 @@ viewport, for example
 `{"type":"terminal.mouse","action":"down","button":"left","column":12,"row":5}`.
 `action` is `down`, `up`, `drag`, or `move`; `button` is `left` (default),
 `right`, or `middle`; `modifiers` is optional and combines Shift = 1, Ctrl = 2,
-and Alt = 4 (default 0). A click is `down` followed by `up`. Herdr encodes the
+and Alt = 4 (default 0). A click is `down` followed by `up`. Moo encodes the
 event for the application's mouse mode and drops it when the application has
 not enabled mouse reporting, so a plain shell never receives stray input.
 `move` reaches only applications that track all mouse motion.
@@ -473,7 +471,7 @@ moo integration status [--outdated-only]
 
 ## Plugins
 
-Plugin commands install and run local executable workflow plugins. A plugin is a manifest plus out-of-process commands; Herdr owns the host surface and plugins own their implementation language.
+Plugin commands install and run local executable workflow plugins. A plugin is a manifest plus out-of-process commands; Moo owns the host surface and plugins own their implementation language.
 
 Install, list, and remove plugins:
 
@@ -486,9 +484,9 @@ moo plugin enable <plugin_id>
 moo plugin disable <plugin_id>
 ```
 
-`plugin install` accepts GitHub shorthand only, such as `ogulcancelik/herdr-plugin-examples/worktree-bootstrap`. It uses `git`, shows a trust preview in interactive terminals, runs supported manifest build commands, and stores GitHub installs in a Herdr-managed directory. Use `--yes` for noninteractive installs. `plugin update` refreshes every GitHub-managed plugin when no targets are given, or only the listed plugin ids or GitHub sources. It preserves each install's requested ref, skips unchanged commits and ignores locally linked plugins during bulk updates. Reinstalling a GitHub-managed plugin creates a new installation directory. Running plugins keep their original files; new invocations use the new installation. Installing over a locally linked plugin is refused. Plugin manifests must declare `min_herdr_version`; install and link fail when the plugin requires a newer Herdr binary. `plugin list` is human-readable by default; pass `--json` for the raw API response.
+`plugin install` accepts GitHub shorthand only, such as `ogulcancelik/herdr-plugin-examples/worktree-bootstrap`. It uses `git`, shows a trust preview in interactive terminals, runs supported manifest build commands, and stores GitHub installs in a Moo-managed directory. Use `--yes` for noninteractive installs. `plugin update` refreshes every GitHub-managed plugin when no targets are given, or only the listed plugin ids or GitHub sources. It preserves each install's requested ref, skips unchanged commits and ignores locally linked plugins during bulk updates. Reinstalling a GitHub-managed plugin creates a new installation directory. Running plugins keep their original files; new invocations use the new installation. Installing over a locally linked plugin is refused. Plugin manifests must declare `min_herdr_version`; install and link fail when the plugin requires a newer Moo binary. `plugin list` is human-readable by default; pass `--json` for the raw API response.
 
-Plugin installation and enabled state are global to the current user. A plugin installed, linked, enabled, or disabled through one Herdr session is immediately available with the same state in every session.
+Plugin installation and enabled state are global to the current user. A plugin installed, linked, enabled, or disabled through one Moo session is immediately available with the same state in every session.
 
 Local development:
 
@@ -536,20 +534,20 @@ moo plugin pane close <pane_id>
 
 `plugin pane open` requires the plugin to be linked, enabled, and compatible
 with the current platform. It starts a manifest-declared `[[panes]]` command as
-a Herdr-managed terminal pane. The manifest default is `overlay`, which opens a
+a Moo-managed terminal pane. The manifest default is `overlay`, which opens a
 temporary zoomed overlay over the active pane. It can also open as a split, a
 new tab, a zoomed pane, or a session-modal `popup` that does not change the tab
 layout. `--width` and `--height` set the outer popup dimensions in terminal
 cells or percentages such as `80%`; omitted dimensions default to half the
 terminal size, and values smaller than the popup minimum are clamped. A popup
-is not a Herdr pane, does not export `MOO_PANE_ID`, and does not participate
+is not a Moo pane, does not export `MOO_PANE_ID`, and does not participate
 in pane or agent APIs. Native non-terminal plugin panes are outside plugin v1.
 
-New panes identify as `TERM_PROGRAM=herdr`, with `TERM_PROGRAM_VERSION` set to
-Herdr's version. They keep `TERM=xterm-256color` and `COLORTERM=truecolor`.
-They also get `fish_handle_reflow=0`, because Herdr reflows text on resize;
+New panes identify as `TERM_PROGRAM=moo`, with `TERM_PROGRAM_VERSION` set to
+Moo's version. They keep `TERM=xterm-256color` and `COLORTERM=truecolor`.
+They also get `fish_handle_reflow=0`, because Moo reflows text on resize;
 an inherited or explicit `fish_handle_reflow` value is kept.
-Herdr removes inherited outer-terminal session markers (iTerm2, WezTerm, Kitty,
+Moo removes inherited outer-terminal session markers (iTerm2, WezTerm, Kitty,
 Windows Terminal, tmux, screen, and Zellij), iTerm2's `LC_TERMINAL` identity,
 and known Claude Code, Codex, and OMP session markers before applying explicit
 launch environment values. This prevents new panes from claiming the terminal
@@ -558,7 +556,7 @@ variables, including API keys and display settings, remain inherited rather than
 being replaced with the attaching client's environment. SSH-agent forwarding has
 its own reconnect handling. Existing pane processes are unchanged by this cleanup.
 
-`--env KEY=VALUE` can be repeated on process-launching commands. It applies to the newly launched process only. Herdr-managed variables such as `MOO_SOCKET_PATH`, `MOO_BIN_PATH`, `MOO_ENV`, `MOO_WORKSPACE_ID`, `MOO_TAB_ID`, `MOO_PANE_ID`, `MOO_PLUGIN_ID`, `MOO_PLUGIN_ROOT`, `MOO_PLUGIN_CONFIG_DIR`, `MOO_PLUGIN_STATE_DIR`, `MOO_PLUGIN_ENTRYPOINT_ID`, and `MOO_PLUGIN_CONTEXT_JSON` stay authoritative when they conflict with caller-provided env.
+`--env KEY=VALUE` can be repeated on process-launching commands. It applies to the newly launched process only. Moo-managed variables such as `MOO_SOCKET_PATH`, `MOO_BIN_PATH`, `MOO_ENV`, `MOO_WORKSPACE_ID`, `MOO_TAB_ID`, `MOO_PANE_ID`, `MOO_PLUGIN_ID`, `MOO_PLUGIN_ROOT`, `MOO_PLUGIN_CONFIG_DIR`, `MOO_PLUGIN_STATE_DIR`, `MOO_PLUGIN_ENTRYPOINT_ID`, and `MOO_PLUGIN_CONTEXT_JSON` stay authoritative when they conflict with caller-provided env.
 
 ## Read sources
 
@@ -579,12 +577,14 @@ These meanings apply to reads. For `pane wait-output` only, both `recent` and `r
 | `MOO_SESSION` | Select a named session for CLI commands. |
 | `MOO_SOCKET_PATH` | Low-level socket path override. |
 | `MOO_PROCESS_DETECTION` | Linux process detection strategy: `native` (default) or opt-in `child-groups`. |
-| `MOO_ENV` | Set to `1` inside Herdr-managed pane processes. |
+| `MOO_ENV` | Set to `1` inside Moo-managed pane processes. |
 | `MOO_PANE_ID` | Public pane id for the running pane process. |
 | `MOO_TAB_ID` | Public tab id for the running pane process. |
 | `MOO_WORKSPACE_ID` | Public workspace id for the running pane process. |
-| `MOO_LOG` | Set log filter, for example `MOO_LOG=herdr=debug`. |
+| `MOO_LOG` | Set log filter, for example `MOO_LOG=moo=debug`. |
 | `MOO_DISABLE_SOUND` | Disable sound playback even when sound notifications are enabled. |
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

@@ -31,3 +31,5 @@ The dialog is as tall as its tallest section, so it does not resize as you switc
 ## Related dialogs
 
 `moo agent history` prints recorded agent status changes (newest last, up to 500 kept across restarts). The same timeline is in the command palette as **session replay** for the focused pane.
+
+[Credits and documentation changes](Docs-credits).

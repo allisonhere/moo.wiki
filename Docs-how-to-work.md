@@ -2,25 +2,23 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/how-to-work/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
+# How to work with Moo
 
-# How to work with Herdr
+_Run Moo locally, inside SSH, or through remote attach._
 
-_Run Herdr locally, inside SSH, or through remote attach._
+Run Moo where the work lives. Attach from wherever you are.
 
-Run Herdr where the work lives. Attach from wherever you are.
-
-Herdr is a background session server plus one or more terminal clients. Panes keep running in the server. Clients attach, detach, and render the session.
+Moo is a background session server plus one or more terminal clients. Panes keep running in the server. Clients attach, detach, and render the session.
 
 ## Local work
 
-Start Herdr from the project directory:
+Start Moo from the project directory:
 
 ```bash
 moo
 ```
 
-Herdr starts or attaches to your local background session automatically. You do not manage sockets. Run shells, servers, tests, and agents normally inside panes.
+Moo starts or attaches to your local background session automatically. You do not manage sockets. Run shells, servers, tests, and agents normally inside panes.
 
 Detach the client with `ctrl+b q`. Your panes keep running.
 
@@ -38,31 +36,31 @@ moo server stop
 
 ## Remote work through normal SSH
 
-SSH to the machine that has the code and credentials, then run Herdr there:
+SSH to the machine that has the code and credentials, then run Moo there:
 
 ```bash
 ssh you@server
 moo
 ```
 
-This works like a terminal multiplexer. Your shell is remote. The Herdr server is remote. The agents and panes run on the remote machine. Detach with `ctrl+b q`, disconnect, then SSH back and run `moo` again.
+This works like a terminal multiplexer. Your shell is remote. The Moo server is remote. The agents and panes run on the remote machine. Detach with `ctrl+b q`, disconnect, then SSH back and run `moo` again.
 
 Use this path when you already live inside an SSH shell, when you are on a phone or tablet SSH client, or when you want the simplest setup.
 
 ## Work from your phone
 
-Herdr works on your phone without a mobile app or web dashboard. Install any SSH client, connect to the machine where your agents run, and start Herdr there:
+Moo works on your phone without a mobile app or web dashboard. Install any SSH client, connect to the machine where your agents run, and start Moo there:
 
 ```bash
 ssh you@server
 moo
 ```
 
-The same persistent Herdr session opens in your phone terminal. The TUI adapts to narrow screens, so you can inspect agents, switch workspaces, and check panes without leaving SSH.
+The same persistent Moo session opens in your phone terminal. The TUI adapts to narrow screens, so you can inspect agents, switch workspaces, and check panes without leaving SSH.
 
 On iPhone, apps like [moshi](https://getmoshi.app/) work well.
 
-_Screenshots are on the [original page](https://herdr.dev/docs/how-to-work/)._
+_Screenshots are referenced in the [source document](https://github.com/allisonhere/moo/blob/master/docs/next/website/src/content/docs/how-to-work.mdx)._
 
 ## Remote work from your local terminal
 
@@ -73,9 +71,9 @@ moo --remote workbox
 moo --remote ssh://you@server:2222
 ```
 
-The remote server keeps the panes running and sends their terminal content and session state over SSH. Your local Herdr draws the UI using your local theme and presentation settings.
+The remote server keeps the panes running and sends their terminal content and session state over SSH. Your local Moo draws the UI using your local theme and presentation settings.
 
-Use this path when you want the remote session to feel local. The client runs on your machine, so local desktop features such as image clipboard paste can be bridged to the remote server. If you SSH first and run `moo` on the server, Herdr runs entirely on that server and cannot read your local desktop clipboard.
+Use this path when you want the remote session to feel local. The client runs on your machine, so local desktop features such as image clipboard paste can be bridged to the remote server. If you SSH first and run `moo` on the server, Moo runs entirely on that server and cannot read your local desktop clipboard.
 
 For repeat targets, put the host in your SSH config:
 
@@ -94,9 +92,11 @@ moo --remote workbox
 
 ## Which path to use
 
-Use `moo` for local work. Use `ssh you@server` then `moo` when you want Herdr to behave like tmux on that remote shell or when you are using a phone SSH client. Use `moo --remote <host>` for a local UI attached to one remote session, including local clipboard image paste. To keep Local and several SSH machines in one window, save them with `moo machine add <host> --label <label>`; see [Connecting machines](Docs-connecting-machines).
+Use `moo` for local work. Use `ssh you@server` then `moo` when you want Moo to behave like tmux on that remote shell or when you are using a phone SSH client. Use `moo --remote <host>` for a local UI attached to one remote session, including local clipboard image paste. To keep Local and several SSH machines in one window, save them with `moo machine add <host> --label <label>`; see [Connecting machines](Docs-connecting-machines).
 
 For remote bootstrap details, named remote sessions, custom binaries, and direct terminal attach, see [Persistence and remote access](Docs-persistence-remote).
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

@@ -2,13 +2,11 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/teams/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
-
 # Teams
 
 _How Moo Teams works and how to run it - from a goal to a reviewed plan, bounded work, selective memory, disagreements, costs and recovery - plus administration and upgrade notes._
 
-Teams is an optional part of Moo for people who run several coding agents at once and want some order around them. If you only use Moo as a terminal multiplexer, you can ignore this page: Teams does nothing until you create a store, and it never changes how panes, tabs and workspaces behave.
+Teams is an optional part of Moo for people who run several coding agents at once and want some order around them. If you only use Moo as a terminal multiplexer, you can ignore this page: Teams does nothing until you open it, and it never changes how panes, tabs and workspaces behave.
 
 This page explains how Teams works and how to use it. The full list of requests, fields and errors is in the [Teams API](Docs-teams-api); the screen is described under *Teams* in [Moo](Fork-guide).
 
@@ -22,14 +20,11 @@ Everything is kept in one store on your machine, as an append-only history that 
 
 ## Getting started
 
-```bash
-moo teams init       # creates the store and your private Owner credential
-moo teams ui         # opens the Teams screen
-```
+Open the command palette (`prefix+space`) and choose **teams: open screen**, or run `moo teams ui`. The first time, Teams creates its store and your private Owner credential for you. `moo teams init` does that step on its own if you want it done ahead of time.
 
-The store and the Owner credential live in Moo's config directory (`~/.config/moo`, or `~/.config/moo/sessions/<name>` for a named session). The credential file is private to you; keep it away from your agents. Run `moo server reload-config` if the server was already running, so the command palette learns about Teams.
+The store and the Owner credential live in Moo's config directory (`~/.config/moo`, or `~/.config/moo/sessions/<name>` for a named session). The credential file is private to you; keep it away from your agents.
 
-To leave Teams, press `q` in the screen. Your panes and workspaces are untouched. There is no switch that turns Teams off; the Teams commands appear in the palette only while the store exists.
+To leave Teams, press `q` in the screen. Your panes and workspaces are untouched. There is no switch that turns Teams off; the Teams commands stay in the palette on Linux and macOS, and nothing runs until you open the screen.
 
 Teams works for local sessions on Linux and macOS. It is not available on Windows.
 
@@ -37,8 +32,8 @@ Teams works for local sessions on Linux and macOS. It is not available on Window
 
 You rarely need to design a team by hand. Describe the goal and let Teams draft a plan you can read and change.
 
-1. **Declare your providers.** A provider is a coding agent service you use, such as a CLI agent with one or more models. You tell Teams what it can do (`code_edit`, `shell`, `review`, and so on), which models it has, and how it reports usage. Teams takes your word for it. It never tests a provider, and every provider shows as unverified. If a role needs something no provider you declared offers, the plan says so instead of guessing.
-2. **Say what you prefer.** You can prefer a provider and model per role. A preference only wins if that provider declares what the role needs.
+1. **Declare your providers.** Press `P` in the Teams screen (or `:` and *providers and models*). A provider is a coding agent service you use, such as a CLI agent with one or more models. Press `a` and fill in a short id, a name, what it can do (`code_edit`, `shell`, `review`, and so on), its model names and how it reports usage. Teams takes your word for it. It never tests a provider, and every provider shows as unverified. If a role needs something no provider you declared offers, the plan says so instead of guessing.
+2. **Say what you prefer.** On the same screen, `p` prefers a provider and model for a role. A preference only wins if that provider declares what the role needs. `e` gives one team's role a provider and model directly. Choose "(provider default)" to name a provider without naming a model.
 3. **Propose a plan.** Give Teams a goal in plain words. It returns a draft: a team, tasks in order with their dependencies, a provider for each role, and any specialist the goal calls for. Every choice comes with the words of your goal that caused it.
 4. **Review and edit.** Rename the team, add or drop tasks, change dependencies, drop a specialist, choose a different provider. Nothing exists yet, so nothing is at stake.
 5. **Launch.** One step creates the team, the credentials and the tasks together, or nothing at all. If something is wrong, you get the reason and no half-built team.
@@ -155,9 +150,11 @@ Check what your build supports with `moo teams schema` or the `teams.capabilitie
 
 ## Limitations
 
-- The Teams screen currently covers teams, chat, tasks, decisions and the new-team flow. Plans, providers, disputes, usage limits and the all-teams summary are used through the API (for example with `moo teams call`) and are not yet screens of their own.
+- The Teams screen currently covers teams, chat, tasks, decisions, the new-team flow and providers and models. Plans, disputes, usage limits and the all-teams summary are used through the API (for example with `moo teams call`) and are not yet screens of their own.
 - Mock agents and scripted checks are not a measure of how real models behave. Provider capabilities, costs and metering are only as good as what you declared.
 - Teams does not make agents agree, write good code or stay inside their sandbox. It makes the handoffs, approvals and limits visible and checkable.
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 

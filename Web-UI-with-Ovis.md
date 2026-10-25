@@ -2,9 +2,9 @@
 
 # Web UI with Ovis
 
-[Ovis](https://github.com/devswha/ovis) is a browser and phone client for herdr-style runtimes: a chat view of each agent's transcript, tap-to-approve cards, a live terminal and push alerts. moo runs it as a plugin. Ovis itself is MIT-licensed, by devswha.
+Moo runs [Ovis](https://github.com/devswha/ovis) as a plugin for browser and phone access: agent transcripts, approval cards, a live terminal, and push alerts. Ovis is MIT-licensed, by devswha.
 
-moo needs a moo-compatible build of Ovis. Stock Ovis expects herdr's names. The moo build reads moo's `MOO_*` plugin environment, drives the `moo` CLI and `~/.config/moo/moo.sock`, and has the changes below.
+Use the Moo-compatible build of Ovis. It reads the `MOO_*` plugin environment and uses the `moo` CLI and `~/.config/moo/moo.sock`.
 
 The moo-compatible build is the `moo` branch of [allisonhere/ovis](https://github.com/allisonhere/ovis/tree/moo), a fork of devswha/ovis. Stock Ovis will not work with moo.
 
@@ -61,3 +61,5 @@ An explicit `HOST` overrides the setting. The filter is in the app, not the netw
 
 - **Terminal view and the TUI.** The browser's Terminal view attaches directly to a pane and moo resizes that pane's terminal to the browser's size. The moo TUI can look frozen or garbled for that pane until the view is closed. This is the suspected cause and has not been fully confirmed. The Chat view does not attach.
 - Each server (installed, debug) links and starts its own copy; if two run, the second should move to another port.
+
+[Credits and documentation changes](Docs-credits).

@@ -29,3 +29,5 @@ Pick the source in the **from** column and the target in the **to** column. `↑
 Handoff is two ordinary requests, `agent read` then `agent prompt`, so their usual checks apply. A blocked target returns `agent_blocked`. It copies what is on screen at that moment, not the agent's final answer, so a long reply that has scrolled away is cut off at `--lines`.
 
 Every other `moo agent` command is documented in the repo's CLI reference.
+
+[Credits and documentation changes](Docs-credits).

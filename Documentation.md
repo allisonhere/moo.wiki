@@ -4,28 +4,29 @@
 
 # Documentation
 
-Generated from the repo's docs. Most pages are Herdr's documentation, adapted for moo; see the note at the top of each page.
+Moo guides for installation, configuration, agents, teams, plugins, and automation.
 
-- [Add Herdr support to your agent](Docs-add-herdr-support): Report your coding agent's state and resume command to Herdr from your own code, without adding native support to Herdr.
-- [Agent automation](Docs-agent-automation): Use Herdr's layout, pane, and agent primitives to coordinate coding agents from scripts or other agents.
-- [Agent skill file](Docs-agent-skill): Install Herdr instructions for Claude Code or another coding agent.
-- [Agents](Docs-agents): See which coding agents work with Herdr, either supported by Herdr or supporting Herdr themselves, and how agent state works.
-- [CLI reference](Docs-cli-reference): Herdr commands for sessions, workspaces, tabs, panes, notifications, agents, waits, integrations, and status.
-- [Concepts](Docs-concepts): Understand Herdr workspaces, tabs, panes, agents, sessions, and modes.
+- [Add Moo support to your agent](Docs-add-herdr-support): Report your coding agent's state and resume command to Moo from your own code, without adding native support to Moo.
+- [Agent automation](Docs-agent-automation): Use Moo's layout, pane, and agent primitives to coordinate coding agents from scripts or other agents.
+- [Agent skill file](Docs-agent-skill): Install Moo instructions for Claude Code or another coding agent.
+- [Agents](Docs-agents): See which coding agents work with Moo, either supported by Moo or supporting Moo themselves, and how agent state works.
+- [CLI reference](Docs-cli-reference): Moo commands for sessions, workspaces, tabs, panes, notifications, agents, waits, integrations, and status.
+- [Concepts](Docs-concepts): Understand Moo workspaces, tabs, panes, agents, sessions, and modes.
 - [Config reference](Docs-config-reference): Every canonical config.toml key, with types, defaults, and allowed values.
-- [Configuration](Docs-configuration): Configure Herdr keybindings, themes, sidebar behavior, notifications, and advanced options.
-- [Connecting machines](Docs-connecting-machines): Work across Local and saved SSH machines in one Herdr window, with shared agent navigation and independent reconnects.
-- [How to work with Herdr](Docs-how-to-work): Run Herdr locally, inside SSH, or through remote attach.
-- [Install Herdr](Docs-install): Install, update, and verify Herdr on Linux, macOS, and Windows.
-- [Integrations](Docs-integrations): Install Herdr integrations for Pi, OMP, Claude Code, Codex, GitHub Copilot CLI, Devin CLI, Droid, Kimi Code CLI, OpenCode, Kilo Code CLI, Hermes Agent, Qoder CLI, Qwen Code, Letta Code, Cursor Agent CLI, MastraCode, Antigravity CLI, and Grok CLI.
+- [Configuration](Docs-configuration): Configure Moo keybindings, themes, sidebar behavior, notifications, and advanced options.
+- [Connecting machines](Docs-connecting-machines): Work across Local and saved SSH machines in one Moo window, with shared agent navigation and independent reconnects.
+- [Credits and documentation changes](Docs-credits): Moo authorship, inherited work, and license notices.
+- [How to work with Moo](Docs-how-to-work): Run Moo locally, inside SSH, or through remote attach.
+- [Install Moo](Docs-install): Install, run, and update Moo.
+- [Integrations](Docs-integrations): Install Moo integrations for Pi, OMP, Claude Code, Codex, GitHub Copilot CLI, Devin CLI, Droid, Kimi Code CLI, OpenCode, Kilo Code CLI, Hermes Agent, Qoder CLI, Qwen Code, Letta Code, Cursor Agent CLI, MastraCode, Antigravity CLI, and Grok CLI.
 - [Keyboard](Docs-keyboard): What the prefix is, which bindings to learn first, and how to go prefix-free.
-- [Marketplace](Docs-marketplace): Discover community Herdr plugins on GitHub, and get your own plugin listed.
-- [Moo](Fork-guide): Build, run, and use the downstream Moo development fork alongside upstream Herdr.
-- [Persistence and remote access](Docs-persistence-remote): Detach from Herdr, reattach later, use named sessions, and connect over SSH.
-- [Plugins](Docs-plugins): Author local Herdr plugins with manifest actions, event hooks, and panes.
-- [Quick start](Docs-quick-start): Create your first Herdr workspace and run agents in persistent terminal panes.
-- [Session state and restore](Docs-session-state): Understand what Herdr keeps live, restores after restart, replays from history, resumes through agent integrations, and hands off during updates.
-- [Socket API](Docs-socket-api): Control a running Herdr server from scripts, tools, and coding agents.
+- [Marketplace](Docs-marketplace): Discover community Moo plugins on GitHub, and get your own plugin listed.
+- [Moo](Fork-guide): Build, configure, and use Moo for coding agents.
+- [Persistence and remote access](Docs-persistence-remote): Detach from Moo, reattach later, use named sessions, and connect over SSH.
+- [Plugins](Docs-plugins): Author local Moo plugins with manifest actions, event hooks, and panes.
+- [Quick start](Docs-quick-start): Create your first Moo workspace and run agents in persistent terminal panes.
+- [Session state and restore](Docs-session-state): Understand what Moo keeps live, restores after restart, replays from history, resumes through agent integrations, and hands off during updates.
+- [Socket API](Docs-socket-api): Control a running Moo server from scripts, tools, and coding agents.
 - [Teams API](Docs-teams-api): The versioned local JSON API for Moo Teams - methods, events and replay, privacy rules, limits, errors, and a sample client.
 - [Teams](Docs-teams): How Moo Teams works and how to run it - from a goal to a reviewed plan, bounded work, selective memory, disagreements, costs and recovery - plus administration and upgrade notes.
 - [Troubleshooting](Docs-troubleshooting): Diagnose common installation, terminal input, session, keybinding, and remote access problems.

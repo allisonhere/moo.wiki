@@ -29,3 +29,5 @@ It stores recent screen contents in `session-history.json` next to `session.json
 ## Separate servers
 
 The installed `moo` and a debug build (`cargo run`) use different config directories (`~/.config/moo` and `~/.config/moo-dev`), so their sessions, history and plugin links are separate.
+
+[Credits and documentation changes](Docs-credits).

@@ -2,8 +2,6 @@
 
 <a href="Home"><img src="https://raw.githubusercontent.com/allisonhere/moo/master/assets/moo-logo.png" alt="moo" width="40" align="left" /></a> <strong>moo wiki</strong> · <a href="Home">Home</a> · <a href="Documentation">Documentation</a>
 
-> **Adapted from [Herdr's documentation](https://herdr.dev/docs/teams-api/)** (Apache-2.0, © the Herdr authors; see the [LICENSE](https://github.com/allisonhere/moo/blob/master/LICENSE)). Changed from the original: converted to wiki markdown, links rewritten, commands and config paths changed from `herdr` to `moo` where moo has the same command (checked against the moo CLI), and moo's additions included. Anything still saying `herdr` is upstream-only or names upstream itself; to install moo see [Install](Install).
-
 # Teams API
 
 _The versioned local JSON API for Moo Teams - methods, events and replay, privacy rules, limits, errors, and a sample client._
@@ -204,7 +202,7 @@ A team is built from a **draft**: a name, a project (empty means the default pro
 
 These arrived in API 1.3. Older clients keep working: nothing in 1.0 to 1.2 changed, and a client that never calls these methods never sees them.
 
-**Providers and plans.** The Owner declares providers with `declare_provider`: an id, a label, the capabilities it says it has, its models, how it meters usage (`metered`, `estimated` or `none`) and whether the integration can stop spending at a limit. Teams does not check any of it; every provider reads `verified: false`, and that never changes. `propose_plan {plan_id, goal}` turns a goal into a draft plan: a team draft, tasks with dependencies, any specialists the goal justifies, a provider for each role, and a list of `explanations`, each with the words of the goal that caused it. The planner is a fixed keyword table with no model and no randomness, so the same goal and the same declared providers give the same plan. `edit_plan` changes it before launch with ops: `rename_team`, `set_project`, `add_task`, `remove_task`, `restore_task`, `set_task_title`, `set_task_dependencies`, `drop_recruitment`, `restore_recruitment`, `set_role_provider`. `teams.plans.launch.v1 {expected_revision, idempotency_key, plan_id}` creates the team, its credentials and its tasks in one commit. Specialists come back as `pending_specialists`: the Lead requests them with `request_recruitment` after the task they are listed for, and nothing starts on its own.
+**Providers and plans.** The snapshot lists `providers`, `preferences` and `role_assignments`. The Owner declares providers with `declare_provider` (the Teams screen's `P` does the same): an id, a label, the capabilities it says it has, its models, how it meters usage (`metered`, `estimated` or `none`) and whether the integration can stop spending at a limit. Teams does not check any of it; every provider reads `verified: false`, and that never changes. `propose_plan {plan_id, goal}` turns a goal into a draft plan: a team draft, tasks with dependencies, any specialists the goal justifies, a provider for each role, and a list of `explanations`, each with the words of the goal that caused it. The planner is a fixed keyword table with no model and no randomness, so the same goal and the same declared providers give the same plan. `edit_plan` changes it before launch with ops: `rename_team`, `set_project`, `add_task`, `remove_task`, `restore_task`, `set_task_title`, `set_task_dependencies`, `drop_recruitment`, `restore_recruitment`, `set_role_provider`. `teams.plans.launch.v1 {expected_revision, idempotency_key, plan_id}` creates the team, its credentials and its tasks in one commit. Specialists come back as `pending_specialists`: the Lead requests them with `request_recruitment` after the task they are listed for, and nothing starts on its own.
 
 **Changing a role's provider mid-run.** `reassign_role_provider` is a Lead command, and it spends an Owner approval for exactly that change (a `rights_escalation` on `<team>:<role>` carrying the provider and model). Without a matching approval it is refused. Before launch, the Owner uses `assign_role_provider` or `edit_plan` instead.
 
@@ -375,6 +373,8 @@ There is deliberately no HTTP, SSE or WebSocket gateway in this release. The raw
 - Local only; one request per connection; no push channel other than `teams.events.wait.v1`.
 - Every command revalidates the whole state, so cost grows with the store (limited to 10000 records).
 - Teams records worktrees, merges and approvals; it does not run git, start agents, or sandbox them.
+
+[Credits and documentation changes](Docs-credits).
 
 ---
 
